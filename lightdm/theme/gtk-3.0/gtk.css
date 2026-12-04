@@ -1,0 +1,170 @@
+/* ==========================================================
+   Pantalla de inicio (lightdm-gtk-greeter)
+   Modo oscuro con toques morados, a juego con el escritorio
+   Se instala en /usr/share/themes/Dotfiles-Login
+   ========================================================== */
+
+@import url("/usr/share/themes/Orchis-Purple-Dark/gtk-3.0/gtk.css");
+
+@define-color fondo         #141416;
+@define-color tarjeta       #1C1C20;
+@define-color tarjeta_alta  #24242A;
+@define-color borde         #3A3A42;
+@define-color apagado       #7A7A85;
+@define-color texto         #E6E6EA;
+@define-color morado        #CBA6F7;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+/* ---------- Barra superior: oscura ---------- */
+#panel_window {
+    background-color: alpha(@tarjeta, 0.85);
+    background-image: none;
+    color: @texto;
+    border-bottom: 1px solid @borde;
+    border: none;
+    box-shadow: none;
+}
+#panel_window menubar,
+#panel_window menubar > menuitem {
+    background: transparent;
+    color: @texto;
+    border: none;
+    box-shadow: none;
+}
+#panel_window menubar > menuitem {
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+#panel_window menubar > menuitem:hover {
+    background-color: @tarjeta_alta;
+}
+#panel_window menubar > menuitem label,
+#panel_window menubar > menuitem image {
+    color: @texto;
+}
+#clock_menuitem label {
+    font-weight: bold;
+    color: @morado;
+}
+
+/* Menús desplegables (apagar, reiniciar...) */
+#power_menu,
+#session_menu,
+#layout_menu,
+#language_menu {
+    background-color: @tarjeta;
+    border: 1px solid @borde;
+    border-radius: 8px;
+    padding: 6px;
+}
+#power_menu menuitem:hover {
+    background-color: @tarjeta_alta;
+    color: @morado;
+}
+
+/* ---------- Caja de inicio de sesión: tarjeta oscura ---------- */
+#login_window {
+    background-color: alpha(@tarjeta, 0.92);
+    background-image: none;
+    border-radius: 10px;
+    border: 2px solid @borde;
+    border-top: 3px solid @morado;
+    box-shadow: 0 12px 40px alpha(black, 0.6);
+    padding: 8px;
+}
+#content_frame {
+    padding: 22px 28px 10px 28px;
+    background: transparent;
+    border: none;
+}
+#buttonbox_frame {
+    padding: 0 28px 22px 28px;
+    background: transparent;
+    border: none;
+}
+
+/* Foto / avatar con anillo morado */
+#user_image {
+    padding: 4px;
+}
+#user_image_border {
+    border-radius: 999px;
+    background-color: @morado;
+    padding: 3px;
+}
+
+/* Usuario */
+#user_combobox,
+#user_combobox button,
+#user_combobox label {
+    color: @texto;
+    font-weight: bold;
+}
+
+/* Campo de contraseña */
+#password_entry,
+#username_entry {
+    background-color: @tarjeta_alta;
+    color: @texto;
+    border: 1px solid @borde;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-height: 22px;
+    box-shadow: none;
+}
+#password_entry:focus,
+#username_entry:focus {
+    border-color: @morado;
+    box-shadow: 0 0 0 2px alpha(@morado, 0.25);
+}
+
+/* Botón Entrar: morado */
+#login_button {
+    background-color: @morado;
+    background-image: none;
+    color: @fondo;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 22px;
+    font-weight: bold;
+    box-shadow: none;
+}
+#login_button label {
+    color: @fondo;
+}
+#login_button:hover {
+    background-color: shade(@morado, 1.12);
+}
+#cancel_button {
+    border-radius: 6px;
+    padding: 6px 16px;
+}
+
+/* Mensajes ("Contraseña incorrecta"...) */
+#greeter_infobar {
+    border-radius: 10px;
+}
+#message_label {
+    color: @texto;
+}
+
+/* ---------- Ventana de confirmación de apagar/reiniciar ---------- */
+#power_window {
+    background-color: alpha(@tarjeta, 0.95);
+    border-radius: 10px;
+    border: 2px solid @borde;
+    border-top: 3px solid @morado;
+    box-shadow: 0 12px 40px alpha(black, 0.6);
+}
+#power_ok_button {
+    background-color: @morado;
+    background-image: none;
+    color: @fondo;
+    border-radius: 6px;
+    border: none;
+}
+#power_ok_button label { color: @fondo; }
+#power_cancel_button { border-radius: 10px; }

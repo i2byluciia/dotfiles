@@ -79,6 +79,7 @@ wireplumber
 xf86-video-fbdev
 xf86-video-vesa
 xorg-server
+xorg-server-xephyr
 xorg-xinit
 xorg-xinput
 xorg-xrandr

@@ -209,7 +209,7 @@ bindsym $mod+f exec --no-startup-id thunar
 bindsym $mod+Ctrl+f exec --no-startup-id alacritty -e ranger
 
 #Fondo de pantalla
-exec_always --no-startup-id feh --bg-fill /home/aiizu/.dotfiles/wallpaper/frieren.png
+exec_always --no-startup-id feh --bg-fill /home/aiizu/.dotfiles/wallpaper/luna.jpg
 
 #Iniciar notificaciones
 exec --no-startup-id dunst
@@ -225,55 +225,38 @@ bindsym $mod+shift+s exec --no-startup-id flameshot gui
 
 
 # ==========================================================
-#   ESTILO CRISTAL: BLANCO Y NEGRO + MORADO
+#   ESTILO: MODO OSCURO CON TOQUES MORADOS
 # ==========================================================
 
 # --- GAPS (ESPACIADO) ---
-# Espacio interno entre ventanas (para ver el fondo)
-gaps inner 12
-# Espacio externo (márgenes laterales)
-gaps outer 5
+gaps inner 14
+gaps outer 6
+# Espacio para las islas de polybar (10 px de margen + 30 de alto + aire)
+gaps top 50
 
-# --- ESPACIO PARA LA POLYBAR ---
-# IMPORTANTE: Si tu barra está arriba, esto evita que las ventanas la tapen.
-# Si tu barra mide 36px de alto + margins, pon unos 50 o 60 aquí.
-gaps top 55
-
-# --- BORDES ---
-# Quitar barras de título y dejar borde fino
+# --- BORDES: ventanas como tarjetas, sin barra de título ---
 default_border pixel 2
 default_floating_border pixel 2
 
-# --- PALETA: BLANCO Y NEGRO CON TOQUES MORADOS ---
-# (la misma en polybar, rofi, dunst, alacritty, GTK, bloqueo y prompt)
-set $blanco       #FFFFFF
-set $negro        #1A1A1A
-set $gris_claro   #E0E0E0
-set $gris_medio   #888888
-set $gris_oscuro  #333333
-set $morado       #8839EF
-set $morado_suave #CBA6F7
-set $alerta       #E64553
+# --- PALETA OSCURA ---
+# (la misma en polybar, rofi, dunst, alacritty, GTK, bloqueo, login y prompt)
+set $fondo        #141416
+set $tarjeta      #1C1C20
+set $tarjeta_alta #24242A
+set $borde        #3A3A42
+set $apagado      #7A7A85
+set $texto        #E6E6EA
+set $morado       #CBA6F7
+set $alerta       #F38BA8
 
 # --- COLORES DE VENTANAS ---
-# Formato:              Borde        Fondo        Texto       Indicador     Borde_Hijo
-
-# 1. Ventana con foco: borde morado
-client.focused          $morado      $morado      $blanco     $morado_suave $morado
-
-# 2. Con foco pero en otro monitor
-client.focused_inactive $gris_oscuro $gris_oscuro $gris_claro $gris_oscuro  $gris_oscuro
-
-# 3. Sin foco: gris oscuro para que no molesten
-client.unfocused        $gris_oscuro $gris_oscuro $gris_medio $gris_oscuro  $gris_oscuro
-
-# 4. Urgente
-client.urgent           $alerta      $alerta      $blanco     $alerta       $alerta
-
-# 5. Placeholder (casi no se usa)
-client.placeholder      $negro       $negro       $blanco     $negro        $negro
-
-client.background       $blanco
+# Formato:              Borde     Fondo     Texto     Indicador  Borde_Hijo
+client.focused          $morado   $morado   $fondo    $morado    $morado
+client.focused_inactive $borde    $tarjeta  $apagado  $borde     $borde
+client.unfocused        $borde    $tarjeta  $apagado  $borde     $borde
+client.urgent           $alerta   $alerta   $fondo    $alerta    $alerta
+client.placeholder      $fondo    $fondo    $texto    $fondo     $fondo
+client.background       $fondo
 
 # ==========================================================
 #   CADA APP EN SU ESCRITORIO

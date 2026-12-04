@@ -126,8 +126,8 @@ if command -v eza >/dev/null; then
     alias tree='eza --tree --icons'
 fi
 
-# cat con colores (bat). Tema claro porque la terminal es blanca
+# cat con colores (bat), usando los colores de la terminal
 if command -v bat >/dev/null; then
-    export BAT_THEME="GitHub"
+    export BAT_THEME="ansi"
     alias cat='bat --paging=never --style=plain'
 fi

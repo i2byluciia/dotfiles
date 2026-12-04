@@ -1,7 +1,7 @@
 # dotfiles
 
 Mi escritorio en Arch Linux (MacBook Air): **i3 · Polybar · Picom · Rofi · Dunst · Alacritty · Zsh**,
-en blanco y negro con toques morados.
+en modo oscuro con toques morados.
 
 ## Instalar en un sistema nuevo
 

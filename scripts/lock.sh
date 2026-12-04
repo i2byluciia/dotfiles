@@ -9,7 +9,7 @@ if command -v betterlockscreen >/dev/null; then
     exec betterlockscreen -l blur
 fi
 
-WALL="$HOME/.dotfiles/wallpaper/frieren.png"
+WALL="$HOME/.dotfiles/wallpaper/luna.jpg"
 IMG="$HOME/.cache/lock-i3lock.png"
 FONT="/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Bold.ttf"
 

@@ -1,25 +1,33 @@
 #!/bin/bash
-# Menú de energía con rofi (pide confirmación antes de acciones destructivas)
+# Menú de energía vertical con iconos, pegado al lateral derecho (rofi).
+# Cerrar sesión, reiniciar y apagar piden confirmación.
 
-bloquear="󰌾  Bloquear"
-suspender="󰤄  Suspender"
-salir="󰍃  Cerrar sesión"
-reiniciar="󰜉  Reiniciar"
-apagar="󰐥  Apagar"
+#          Bloquear     Suspender    Cerrar sesión Reiniciar    Apagar
+iconos=( "󰌾" "󰤄" "󰍃" "󰜉" "󰐥" )
 
-elegido=$(printf '%s\n' "$bloquear" "$suspender" "$salir" "$reiniciar" "$apagar" \
-    | rofi -dmenu -i -p "Energía" -theme-str 'window {width: 300px;} listview {lines: 5;}')
+# Tarjeta estrecha en el borde derecho, solo iconos grandes
+TEMA='
+window   { location: east; anchor: east; x-offset: -12px; width: 68px; }
+mainbox  { padding: 8px; children: [ listview ]; }
+listview { lines: 5; spacing: 6px; }
+element  { padding: 12px 0; border-radius: 6px; spacing: 0; children: [ element-text ]; }
+element-text { horizontal-align: 0.5; font: "JetBrainsMono Nerd Font 18"; }
+element selected { border: 0; }
+'
+
+elegido=$(printf '%s\n' "${iconos[@]}" | rofi -dmenu -i -no-custom -format i -theme-str "$TEMA")
 
 confirmar() {
-    resp=$(printf 'No\nSí\n' | rofi -dmenu -i -p "¿$1?" -theme-str 'window {width: 300px;} listview {lines: 2;}')
-    [ "$resp" = "Sí" ]
+    resp=$(printf '\uf00c  Sí\n\uf00d  No\n' | rofi -dmenu -i -no-custom -format i -p "$1" -mesg "<b>¿$1?</b>" \
+        -theme-str 'window { width: 260px; } mainbox { children: [ message, listview ]; } listview { lines: 2; } message { horizontal-align: 0.5; }')
+    [ "$resp" = "0" ]
 }
 
 case "$elegido" in
     # xss-lock (i3/config) se encarga de bloquear, también al suspender
-    "$bloquear")   loginctl lock-session ;;
-    "$suspender")  systemctl suspend ;;
-    "$salir")      confirmar "Cerrar sesión" && i3-msg exit ;;
-    "$reiniciar")  confirmar "Reiniciar" && systemctl reboot ;;
-    "$apagar")     confirmar "Apagar" && systemctl poweroff ;;
+    0) loginctl lock-session ;;
+    1) systemctl suspend ;;
+    2) confirmar "Cerrar sesión" && i3-msg exit ;;
+    3) confirmar "Reiniciar" && systemctl reboot ;;
+    4) confirmar "Apagar" && systemctl poweroff ;;
 esac

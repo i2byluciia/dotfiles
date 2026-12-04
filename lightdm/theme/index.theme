@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Dotfiles-Login
+Comment=Pantalla de inicio: modo oscuro con toques morados (basado en Orchis-Purple-Dark)
+
+[X-GNOME-Metatheme]
+GtkTheme=Dotfiles-Login

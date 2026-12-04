@@ -1,8 +1,8 @@
 [window]
-padding = { x = 20, y = 20 }
+padding = { x = 22, y = 22 }
 decorations = "none"
-# Opacidad 0-1 (la única transparencia: picom no añade otra). Más bajo = más transparente
-opacity = 0.4
+# Opacidad 0-1: 1 = sólido. Un poco translúcido para que se intuya el fondo
+opacity = 0.92
 # blur = true # Descomenta si usas una versión de Alacritty que lo soporte (o confía en Picom)
 
 [font]
@@ -10,40 +10,39 @@ normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
 size = 12.0
 
 [colors]
-# Paleta: blanco y negro con toques morados (igual que i3, polybar, rofi...)
+# Paleta oscura con toques morados (igual que i3, polybar, rofi...)
 [colors.primary]
-background = "#FFFFFF"
-foreground = "#1A1A1A"
+background = "#141416"
+foreground = "#E6E6EA"
 
 [colors.cursor]
-text = "#FFFFFF"
-cursor = "#8839EF"       # Morado
+text = "#141416"
+cursor = "#CBA6F7"       # Morado
 
 [colors.selection]
-text = "#1A1A1A"
-background = "#CBA6F7"   # Morado suave
+text = "#141416"
+background = "#CBA6F7"
 
-# Los colores de la terminal (git, ls, errores...) se mantienen para que
-# se distingan, pero en tonos que se leen bien sobre blanco
+# Colores de la terminal (git, ls, errores...) en tonos pastel
 [colors.normal]
-black   = "#1A1A1A"
-red     = "#D20F39"
-green   = "#40A02B"
-yellow  = "#DF8E1D"
-blue    = "#1E66F5"
-magenta = "#8839EF"      # Morado
-cyan    = "#179299"
-white   = "#888888"
+black   = "#24242A"
+red     = "#F38BA8"
+green   = "#A6E3A1"
+yellow  = "#F9E2AF"
+blue    = "#89B4FA"
+magenta = "#CBA6F7"      # Morado
+cyan    = "#94E2D5"
+white   = "#BAC2DE"
 
 [colors.bright]
-black   = "#333333"
-red     = "#E64553"
-green   = "#5FBD54"
-yellow  = "#FE640B"
-blue    = "#2D7AF3"
-magenta = "#CBA6F7"      # Morado suave
-cyan    = "#04A5E5"
-white   = "#E0E0E0"
+black   = "#585B70"
+red     = "#F38BA8"
+green   = "#A6E3A1"
+yellow  = "#F9E2AF"
+blue    = "#89B4FA"
+magenta = "#DDC3FB"
+cyan    = "#94E2D5"
+white   = "#E6E6EA"
 
 [terminal.shell]
 program = "/bin/zsh"

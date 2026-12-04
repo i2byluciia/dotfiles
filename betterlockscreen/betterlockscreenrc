@@ -1,6 +1,6 @@
-# Pantalla de bloqueo — blanco y negro con toques morados
+# Pantalla de bloqueo — modo oscuro con toques morados
 # Tras cambiar el wallpaper, regenera la caché con:
-#   betterlockscreen -u ~/.dotfiles/wallpaper/frieren.png --fx blur
+#   betterlockscreen -u ~/.dotfiles/wallpaper/luna.jpg --fx blur
 
 fx_list=(blur)
 blur_level=1
@@ -12,28 +12,28 @@ font="JetBrainsMono Nerd Font"
 time_format="%H:%M"
 
 # Colores en RRGGBBAA
-loginbox=1A1A1A66
+loginbox=1C1C20aa
 loginshadow=00000000
-bgcolor=1A1A1Aff
+bgcolor=141416ff
 
 # Anillo: blanco en reposo, morado al escribir, rojo si fallas
 ringcolor=ffffffff
 insidecolor=00000000
 separatorcolor=00000000
-keyhlcolor=8839efff
-bshlcolor=cba6f7ff
-ringvercolor=8839efff
+keyhlcolor=cba6f7ff
+bshlcolor=7a7a85ff
+ringvercolor=cba6f7ff
 insidevercolor=00000000
-ringwrongcolor=e64553ff
+ringwrongcolor=f38ba8ff
 insidewrongcolor=00000000
-modifcolor=e64553ff
+modifcolor=f38ba8ff
 
 # Textos
 timecolor=ffffffff
 greetercolor=ffffffff
 layoutcolor=ffffffff
 verifcolor=ffffffff
-wrongcolor=e64553ff
+wrongcolor=f38ba8ff
 locktext="Escribe tu contraseña..."
 veriftext="Comprobando..."
 wrongtext="Contraseña incorrecta"

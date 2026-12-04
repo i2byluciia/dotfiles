@@ -1,104 +1,116 @@
-/* Configuración Global */
+/* ==========================================================
+   Rofi — modo oscuro con toques morados (tarjeta)
+   Lo usan: lanzador (⌘+D), portapapeles (⌘+V) y menú de energía
+   ========================================================== */
+
+/* Partir de cero: sin esto rofi mezcla su tema por defecto (fondos crema) */
+@theme "/dev/null"
+
 configuration {
-    font: "JetBrainsMono Nerd Font 12"; /* Cambia esto por tu fuente favorita */
+    font: "JetBrainsMono Nerd Font 11";
     show-icons: true;
-    display-drun: " ";
+    icon-theme: "Papirus-Dark";
+    display-drun: "󰵮 ";
+    display-run: " ";
+    display-window: " ";
     drun-display-format: "{name}";
 }
 
-/* Definición de colores y variables */
 * {
-    /* Fondo BLANCO con transparencia (el "50" final es la opacidad, aprox 31%) */
-    /* Usa "CC" (80%) o "EE" (93%) si lo quieres más opaco */
-    bg-glass: #FFFFFF50; 
-    
-    /* Texto oscuro (casi negro) para que se lea bien sobre blanco */
-    text-color-main: #1A1A1A; 
-    
-    /* Paleta: blanco y negro con toques morados */
-    morado: #8839EF;
-    /* Selección: morado translúcido */
-    bg-selected: #8839EF30; 
+    fondo:        #141416;
+    tarjeta:      #1C1C20;
+    tarjeta-alta: #24242A;
+    borde:        #3A3A42;
+    apagado:      #7A7A85;
+    texto:        #E6E6EA;
+    morado:       #CBA6F7;
 
-    /* Transparencia total para elementos internos */
-    transparent: #00000000;
-
-    background-color: @transparent;
-    text-color: @text-color-main;
-    border: 0;
+    background-color: transparent;
+    text-color: @texto;
     margin: 0;
     padding: 0;
     spacing: 0;
 }
 
-/* La ventana principal */
 window {
-    width: 45%;            /* Ancho de la ventana */
-    border-radius: 15px;   /* Bordes redondeados */
-    transparency: "real";  /* IMPORTANTE: Activa la transparencia real */
-    background-color: @bg-glass; /* Aquí se aplica el efecto cristal blanco */
+    width: 560px;
+    background-color: @tarjeta;
     border: 2px;
-    border-color: #FFFFFF; /* Un borde blanco sutil */
+    border-color: @borde;
+    border-radius: 8px;
 }
 
-/* El contenedor principal */
 mainbox {
-    padding: 20px;
-    children: [inputbar, listview];
+    padding: 16px;
+    spacing: 12px;
+    children: [ inputbar, listview ];
 }
 
-/* La barra de búsqueda */
 inputbar {
-    background-color: #00000010; /* Un fondo gris clarito para la barra */
-    border-radius: 10px;
-    padding: 10px;
-    margin: 0 0 15px 0; /* Margen abajo para separar de la lista */
-    children: [prompt, entry];
+    background-color: @tarjeta-alta;
+    border-radius: 6px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
 }
 
 prompt {
-    padding: 0 10px 0 0;
     text-color: @morado;
 }
 
 entry {
     placeholder: "Buscar...";
-    placeholder-color: #888888;
-    text-color: @text-color-main;
+    placeholder-color: @apagado;
+    cursor-color: @morado;
 }
 
-/* La lista de aplicaciones */
 listview {
     lines: 8;
     columns: 1;
+    fixed-height: true;
     scrollbar: false;
+    spacing: 4px;
 }
 
-/* Cada elemento de la lista */
 element {
-    padding: 10px;
-    border-radius: 8px;
-    text-color: @text-color-main;
+    padding: 8px 12px;
+    border-radius: 6px;
+    spacing: 12px;
+    text-color: @texto;
 }
 
-/* Cuando seleccionas un elemento */
+element normal.normal,
+element alternate.normal,
+element normal.urgent,
+element alternate.urgent {
+    background-color: transparent;
+    text-color: @texto;
+}
+
+element normal.active,
+element alternate.active {
+    text-color: @morado;
+}
+
 element selected {
-    background-color: @bg-selected; /* Fondo gris suave al seleccionar */
-    text-color: #1A1A1A; /* Texto negro al seleccionar */
-    border: 0 0 0 3px;   /* Barrita morada a la izquierda */
+    background-color: @tarjeta-alta;
+    text-color: @morado;
+    border: 0 0 0 3px;
     border-color: @morado;
 }
 
-/* Iconos */
 element-icon {
-    size: 24px;
-    padding: 0 10px 0 0;
-    background-color: inherit;
+    size: 22px;
+    vertical-align: 0.5;
 }
 
-/* Texto de los elementos */
 element-text {
     vertical-align: 0.5;
-    background-color: inherit;
     text-color: inherit;
+}
+
+message {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: @tarjeta-alta;
 }

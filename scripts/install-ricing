@@ -29,7 +29,7 @@ sudo pacman -Syu --needed \
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
     papirus-icon-theme \
     tlp udisks2 udiskie \
-    lightdm lightdm-gtk-greeter
+    lightdm lightdm-gtk-greeter imagemagick
 
 # --------------------------------------------------
 # 2. Paquetes de AUR (necesita yay)
@@ -69,9 +69,7 @@ sudo install -Dm644 "$DOTFILES/xorg/00-keyboard.conf" /etc/X11/xorg.conf.d/00-ke
 sudo localectl set-keymap es
 
 echo "🔑 Configurando pantalla de inicio de sesión (LightDM)..."
-sudo install -Dm644 "$DOTFILES/wallpaper/frieren.png" /usr/share/backgrounds/dotfiles/frieren.png
-sudo install -Dm644 "$DOTFILES/lightdm/50-i3.conf" /etc/lightdm/lightdm.conf.d/50-i3.conf
-sudo install -Dm644 "$DOTFILES/lightdm/lightdm-gtk-greeter.conf" /etc/lightdm/lightdm-gtk-greeter.conf
+"$DOTFILES/scripts/install-login.sh"
 # Se activa en el próximo arranque (no corta la sesión actual)
 sudo systemctl enable lightdm.service
 
@@ -99,8 +97,8 @@ fi
 # 6. Tema: carpetas moradas y caché de la pantalla de bloqueo
 # --------------------------------------------------
 echo "🎨 Aplicando tema..."
-sudo papirus-folders -C violet --theme Papirus-Light || true
-betterlockscreen -u "$DOTFILES/wallpaper/frieren.png" --fx blur
+sudo papirus-folders -C violet --theme Papirus-Dark || true
+betterlockscreen -u "$DOTFILES/wallpaper/luna.jpg" --fx blur
 
 # --------------------------------------------------
 # Final
