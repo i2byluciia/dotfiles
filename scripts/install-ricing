@@ -20,7 +20,7 @@ echo "🚀 Iniciando instalación del entorno..."
 # --------------------------------------------------
 echo "🔄 Actualizando sistema e instalando paquetes..."
 sudo pacman -Syu --needed \
-    i3-wm polybar picom rofi dunst libnotify feh \
+    i3-wm polybar picom rofi dunst libnotify feh btop \
     alacritty zsh starship eza bat ranger git curl \
     xss-lock dex brightnessctl flameshot \
     network-manager-applet blueman libpulse pavucontrol \
