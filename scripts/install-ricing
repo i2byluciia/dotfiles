@@ -23,7 +23,7 @@ sudo pacman -Syu --needed \
     i3-wm polybar picom rofi dunst libnotify feh btop \
     alacritty zsh starship eza bat ranger git curl \
     thunar thunar-volman thunar-archive-plugin file-roller gvfs tumbler ffmpegthumbnailer \
-    xss-lock dex brightnessctl flameshot \
+    xss-lock dex brightnessctl flameshot clipmenu \
     network-manager-applet blueman libpulse pavucontrol \
     xorg-xset xorg-setxkbmap xorg-xinput xf86-input-libinput \
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \

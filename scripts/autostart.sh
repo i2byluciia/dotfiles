@@ -42,6 +42,11 @@ run blueman-applet
 command -v udiskie >/dev/null && run udiskie --automount --notify --no-tray
 
 # --------------------------------------------------
+# Historial del portapapeles (⌘+V)
+# --------------------------------------------------
+command -v clipmenud >/dev/null && { pgrep -f "bin/clipmenud" >/dev/null || "$HOME/.dotfiles/scripts/clipboard.sh" daemon & }
+
+# --------------------------------------------------
 # Avisos de batería baja (15%) y crítica (5%)
 # --------------------------------------------------
 pgrep -f battery-alert.sh >/dev/null || "$HOME/.dotfiles/scripts/battery-alert.sh" &

@@ -8,6 +8,7 @@ bluez-utils
 brightnessctl
 broadcom-wl-dkms
 btop
+clipmenu
 dex
 discord
 dmenu
