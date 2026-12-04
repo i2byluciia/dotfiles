@@ -285,6 +285,7 @@ client.background       $fondo
 # Chrome normal al 2; las "apps" de Chrome (Crunchyroll) van aparte
 assign [class="^Google-chrome$" instance="^google-chrome$"]  $ws2
 assign [class="^Google-chrome$" instance="crunchyroll"]      $ws7
+assign [class="^Google-chrome$" instance="whatsapp"]         $ws4
 assign [class="^Code$"]           $ws3
 assign [class="^(discord|vesktop|Vesktop)$"] $ws4
 assign [class="(?i)virtualbox"]   $ws6

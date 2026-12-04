@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WhatsApp
+GenericName=Mensajería
+Comment=WhatsApp Web en su propia ventana (Chrome en modo app)
+Exec=google-chrome-stable --app=https://web.whatsapp.com
+Icon=whatsapp
+Categories=Network;InstantMessaging;
+StartupWMClass=web.whatsapp.com

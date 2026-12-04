@@ -12,7 +12,6 @@ broadcom-wl-dkms
 btop
 clipmenu
 dex
-discord
 dmenu
 dunst
 efibootmgr

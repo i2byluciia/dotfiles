@@ -68,6 +68,7 @@ link "$DOTFILES/systemd/user/nomolestar-off.timer" "$HOME/.config/systemd/user/n
 link "$DOTFILES/autorandr/postswitch"     "$HOME/.config/autorandr/postswitch"
 link "$DOTFILES/x/xprofile"                "$HOME/.xprofile"
 link "$DOTFILES/applications/crunchyroll.desktop" "$HOME/.local/share/applications/crunchyroll.desktop"
+link "$DOTFILES/applications/whatsapp.desktop" "$HOME/.local/share/applications/whatsapp.desktop"
 
 # --------------------------------------------------
 # Escritorio
