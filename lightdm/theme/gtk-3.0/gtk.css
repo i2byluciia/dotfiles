@@ -114,7 +114,7 @@
     border-radius: 6px;
     padding: 8px 12px;
     min-height: 22px;
-    min-width: 240px;
+
     box-shadow: none;
 }
 #login_window entry#password_entry:focus,
@@ -172,3 +172,10 @@
 }
 #power_ok_button label { color: @texto; }
 #power_cancel_button { border-radius: 10px; }
+
+/* Caja de contraseña más ancha (selector fuerte para ganar al tema Orchis) */
+#login_window entry#password_entry,
+#login_window entry#username_entry,
+#login_window combobox#user_combobox > box > button {
+    min-width: 280px;
+}
