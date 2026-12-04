@@ -71,6 +71,10 @@ sudo localectl set-keymap es
 echo "🔑 Configurando pantalla de inicio de sesión (LightDM)..."
 "$DOTFILES/scripts/install-login.sh"
 "$DOTFILES/scripts/install-system.sh"
+
+# "No molestar" automático de 01:00 a 10:00
+systemctl --user daemon-reload
+systemctl --user enable --now nomolestar-on.timer nomolestar-off.timer
 # Se activa en el próximo arranque (no corta la sesión actual)
 sudo systemctl enable lightdm.service
 

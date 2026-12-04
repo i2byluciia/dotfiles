@@ -36,11 +36,7 @@ case "$1" in
     anterior)   dunstctl history-pop ;;
     cerrar)     dunstctl close-all ;;
     borrar)     dunstctl history-clear ;;
-    nomolestar)
-        dunstctl set-paused toggle
-        if [ "$(dunstctl is-paused)" = "false" ]; then
-            notify-send -t 2000 "󰂚  No molestar desactivado" "Vuelves a recibir notificaciones"
-        fi ;;
+    nomolestar) exec "$HOME/.dotfiles/scripts/nomolestar.sh" toggle ;;
     *)
         if [ "$(dunstctl is-paused 2>/dev/null)" = "true" ]; then
             # En pausa: campana tachada + las que esperan

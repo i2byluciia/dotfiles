@@ -61,6 +61,7 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 | ⌘ + Shift + Q | Cerrar ventana |
 | ⌘ + V | Historial del portapapeles |
 | ⌘ + N · ⌘ + Shift + N | Ver notificación anterior · cerrar todas |
+| Campana → No molestar | A mano; además se activa solo de 01:00 a 10:00 (las críticas pasan siempre) |
 | ⌘ + M | Tarjeta de la música (carátula y controles). Al cambiar de canción entra sola una tarjetita abajo a la izquierda |
 | ⌘ + P | Segunda pantalla: extender, duplicar, solo una… |
 | ⌘ + Ctrl + Shift + ← → | Mover el escritorio a la otra pantalla |

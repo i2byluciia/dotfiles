@@ -52,6 +52,11 @@ command -v clipmenud >/dev/null && { pgrep -f "bin/clipmenud" >/dev/null || "$HO
 "$HOME/.dotfiles/scripts/musica-toast.py" >/dev/null 2>&1 &
 
 # --------------------------------------------------
+# "No molestar" automático si se inicia sesión entre la 01:00 y las 10:00
+# --------------------------------------------------
+"$HOME/.dotfiles/scripts/nomolestar.sh" auto &
+
+# --------------------------------------------------
 # Avisos de batería baja (15%) y crítica (5%)
 # --------------------------------------------------
 pgrep -f battery-alert.sh >/dev/null || "$HOME/.dotfiles/scripts/battery-alert.sh" &

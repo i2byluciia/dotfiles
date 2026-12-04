@@ -1,0 +1,8 @@
+[Unit]
+Description=Activar "No molestar" a las 01:00
+
+[Timer]
+OnCalendar=*-*-* 01:00:00
+
+[Install]
+WantedBy=timers.target

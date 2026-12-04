@@ -34,6 +34,8 @@
     markup = full
     format = "<b><span foreground='#A79DDA'>%s</span></b>\n%b"
     sort = yes
+    # Sin el recuadro "(N more)" (con No molestar las retenidas no se anuncian)
+    indicate_hidden = no
     # Guardar las últimas 50 en el historial (campanita de polybar / ⌘+N)
     history_length = 50
     idle_threshold = 120
@@ -57,3 +59,9 @@
     frame_color = "#E08A8A"
     highlight = "#E08A8A"
     timeout = 0
+
+# Las críticas (batería muy baja...) salen aunque esté "No molestar"
+# (nomolestar.sh pausa con nivel 50)
+[criticas_siempre]
+    msg_urgency = critical
+    override_pause_level = 60

@@ -1,0 +1,6 @@
+[Unit]
+Description=Desactivar "No molestar" (notificaciones)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.dotfiles/scripts/nomolestar.sh off
