@@ -28,6 +28,7 @@ reboot
 |---|---|
 | `dotfiles sync` | Guarda tus cambios y la lista de programas en GitHub |
 | `dotfiles update` | Trae los cambios de GitHub y los aplica |
+| `dotfiles upgrade` | Actualiza todos los programas (oficiales + AUR) |
 | `dotfiles status` | Muestra qué ha cambiado desde el último sync |
 | `dotfiles reload` | Recarga i3, polybar y dunst tras editar una config |
 | `dotfiles install` | Instala todo en un sistema nuevo |

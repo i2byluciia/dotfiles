@@ -5,6 +5,7 @@
 #   dotfiles install   Sistema nuevo: escritorio + programas + enlaces
 #   dotfiles sync      Guarda tus cambios y la lista de programas en GitHub
 #   dotfiles update    Trae cambios de GitHub y los aplica
+#   dotfiles upgrade   Actualiza todos los programas (oficiales + AUR)
 #   dotfiles status    Qué ha cambiado desde el último sync
 #   dotfiles reload    Recarga i3, polybar y dunst (tras editar configs)
 ########################################
@@ -54,6 +55,18 @@ case "$1" in
         echo "💡 Si se añadieron programas nuevos: dotfiles install"
         ;;
 
+    upgrade)
+        echo "📦 Actualizando programas (oficiales + AUR)..."
+        if command -v yay >/dev/null; then
+            yay -Syu
+        else
+            sudo pacman -Syu
+        fi
+        # Refrescar el aviso de la barra
+        "$S/updates.sh" comprobar >/dev/null 2>&1 &
+        echo "✅ Sistema al día"
+        ;;
+
     status)
         git fetch -q 2>/dev/null || true
         git status -sb
@@ -64,7 +77,7 @@ case "$1" in
         ;;
 
     *)
-        sed -n '3,9p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//'
         exit 1
         ;;
 esac
