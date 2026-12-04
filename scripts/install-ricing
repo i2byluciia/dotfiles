@@ -26,7 +26,7 @@ sudo pacman -Syu --needed \
     xss-lock dex brightnessctl flameshot \
     network-manager-applet blueman libpulse pavucontrol \
     xorg-xset xorg-setxkbmap xorg-xinput xf86-input-libinput \
-    ttf-jetbrains-mono-nerd \
+    ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
     papirus-icon-theme \
     tlp udisks2 udiskie \
     lightdm lightdm-gtk-greeter

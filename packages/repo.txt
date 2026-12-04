@@ -38,6 +38,8 @@ nano
 network-manager-applet
 networkmanager
 nmap
+noto-fonts
+noto-fonts-emoji
 ntfs-3g
 papirus-icon-theme
 pavucontrol
