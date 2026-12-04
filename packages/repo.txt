@@ -29,6 +29,8 @@ i3status
 imagemagick
 jdk-openjdk
 libnotify
+libva-intel-driver
+libva-utils
 lightdm
 lightdm-gtk-greeter
 linux

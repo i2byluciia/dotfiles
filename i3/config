@@ -226,6 +226,9 @@ bindsym $mod+Escape exec --no-startup-id loginctl lock-session
 
 #Capturas de pantalla
 bindsym $mod+shift+s exec --no-startup-id flameshot gui
+# Capturas directas (guardar en ~/Imágenes/Capturas + portapapeles)
+bindsym $mod+Ctrl+s exec --no-startup-id ~/.dotfiles/scripts/screenshot.sh pantalla
+bindsym $mod+Ctrl+Shift+s exec --no-startup-id ~/.dotfiles/scripts/screenshot.sh ventana
 
 
 # ==========================================================

@@ -62,6 +62,8 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 | ⌘ + N · ⌘ + Shift + N | Ver notificación anterior · cerrar todas |
 | ⌘ + Esc | Bloquear pantalla |
 | ⌘ + Shift + S | Captura de pantalla |
+| ⌘ + Ctrl + S | Captura de la pantalla entera (guardada + portapapeles) |
+| ⌘ + Ctrl + Shift + S | Captura de la ventana activa |
 | F1/F2 · F5/F6 · F10–F12 | Brillo · luz del teclado · volumen |
 
 Escritorios fijos: **2** Chrome · **3** VS Code · **4** Discord · **5** Spotify · **6** VirtualBox
