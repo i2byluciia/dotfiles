@@ -54,7 +54,8 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 |---|---|
 | ⌘ + Enter | Terminal |
 | ⌘ + D | Lanzador de apps (rofi) |
-| ⌘ + F | Archivos (ranger) |
+| ⌘ + F | Archivos (Thunar) |
+| ⌘ + Ctrl + F | Archivos en terminal (ranger) |
 | ⌘ + 1…0 | Cambiar de escritorio |
 | ⌘ + Shift + Q | Cerrar ventana |
 | ⌘ + Esc | Bloquear pantalla |

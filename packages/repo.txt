@@ -7,6 +7,7 @@ blueman
 bluez-utils
 brightnessctl
 broadcom-wl-dkms
+btop
 dex
 discord
 dmenu
@@ -14,11 +15,14 @@ dunst
 efibootmgr
 eza
 feh
+ffmpegthumbnailer
+file-roller
 flameshot
 git
 git-filter-repo
 github-cli
 grub
+gvfs
 i3-wm
 i3status
 imagemagick
@@ -52,9 +56,13 @@ sqlmap
 starship
 sudo
 tcpdump
+thunar
+thunar-archive-plugin
+thunar-volman
 tlp
 tree
 ttf-jetbrains-mono-nerd
+tumbler
 udiskie
 udisks2
 ueberzugpp

@@ -63,6 +63,7 @@ link "$DOTFILES/polybar"                   "$HOME/.config/polybar"
 link "$DOTFILES/rofi"                      "$HOME/.config/rofi"
 link "$DOTFILES/dunst"                     "$HOME/.config/dunst"
 link "$DOTFILES/betterlockscreen"          "$HOME/.config/betterlockscreen"
+link "$DOTFILES/thunar"                    "$HOME/.config/Thunar"
 
 # --------------------------------------------------
 # Tema GTK, iconos y cursor
