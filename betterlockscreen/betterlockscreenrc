@@ -16,15 +16,16 @@ loginbox=343434aa
 loginshadow=00000000
 bgcolor=2B2B2Bff
 
-# Anillo: blanco en reposo, morado al escribir, rojo si fallas
-ringcolor=ffffffff
+# Sin círculo al escribir: todo el anillo transparente.
+# Si fallas sale «Contraseña incorrecta» en rojo.
+ringcolor=00000000
 insidecolor=00000000
 separatorcolor=00000000
-keyhlcolor=a79ddaff
-bshlcolor=8c8c8cff
-ringvercolor=a79ddaff
+keyhlcolor=00000000
+bshlcolor=00000000
+ringvercolor=00000000
 insidevercolor=00000000
-ringwrongcolor=e08a8aff
+ringwrongcolor=00000000
 insidewrongcolor=00000000
 modifcolor=e08a8aff
 
