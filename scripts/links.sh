@@ -54,6 +54,7 @@ link "$DOTFILES/alacritty"                 "$HOME/.config/alacritty"
 link "$DOTFILES/starship/starship.toml"    "$HOME/.config/starship.toml"
 link "$DOTFILES/ranger"                    "$HOME/.config/ranger"
 link "$DOTFILES/btop"                      "$HOME/.config/btop"
+link "$DOTFILES/chrome/chrome-flags.conf"  "$HOME/.config/chrome-flags.conf"
 
 # --------------------------------------------------
 # Escritorio
