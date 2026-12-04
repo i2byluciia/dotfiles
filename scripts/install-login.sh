@@ -13,6 +13,9 @@ tmp=$(mktemp --suffix=.png)
 sudo install -Dm644 "$tmp" /usr/share/backgrounds/dotfiles/login.png
 rm -f "$tmp"
 
+# Avatar (la luna): imagen por defecto del usuario en la pantalla de inicio
+sudo install -Dm644 "$D/lightdm/avatar.png" /usr/share/backgrounds/dotfiles/avatar.png
+
 sudo rm -rf /usr/share/themes/Dotfiles-Login
 sudo install -Dm644 "$D/lightdm/theme/index.theme"       /usr/share/themes/Dotfiles-Login/index.theme
 sudo install -Dm644 "$D/lightdm/theme/gtk-3.0/gtk.css"   /usr/share/themes/Dotfiles-Login/gtk-3.0/gtk.css

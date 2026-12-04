@@ -93,8 +93,8 @@
 }
 #user_image_border {
     border-radius: 999px;
-    background-color: @morado;
-    padding: 3px;
+    background-color: @violeta;
+    padding: 2px;
 }
 
 /* Usuario */
@@ -114,16 +114,19 @@
     border-radius: 6px;
     padding: 8px 12px;
     min-height: 22px;
+    min-width: 240px;
     box-shadow: none;
 }
-#password_entry:focus,
-#username_entry:focus {
+#login_window entry#password_entry:focus,
+#login_window entry#username_entry:focus {
     border-color: @morado;
-    box-shadow: 0 0 0 2px alpha(@morado, 0.25);
+    box-shadow: inset 0 0 0 1px @morado;
+    outline: none;
 }
 
 /* Botón Entrar: morado */
-#login_button {
+#login_window button#login_button,
+#login_window button#login_button:backdrop {
     background-color: @violeta;
     background-image: none;
     color: @texto;
@@ -133,10 +136,10 @@
     font-weight: bold;
     box-shadow: none;
 }
-#login_button label {
+#login_window button#login_button label {
     color: @texto;
 }
-#login_button:hover {
+#login_window button#login_button:hover {
     background-color: shade(@violeta, 1.15);
 }
 #cancel_button {
