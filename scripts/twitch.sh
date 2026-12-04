@@ -11,10 +11,19 @@ touch "$HIST"
 aviso() { notify-send -t "${3:-4000}" -h string:x-dunst-stack-tag:twitch "󰕃  $1" "$2"; }
 
 # Vídeo anterior: mpv con yt-dlp, se puede avanzar y retroceder (← →)
+# (yt-dlp saca la dirección del vídeo y se la pasamos a mpv; dejar que mpv
+#  lo cargue él solo falla con Twitch)
 ver_video() {
     aviso "Abriendo vídeo" "Cargando..." 3000
-    mpv --force-window=immediate --ytdl-format='best[height<=720]/best' "$1" >/dev/null 2>&1 ||
+    local info url titulo
+    info=$(yt-dlp -f 'best[height<=720]/best' --print "%(title)s" --print "%(url)s" "$1" 2>/dev/null)
+    titulo=$(sed -n 1p <<< "$info")
+    url=$(sed -n 2p <<< "$info")
+    if [ -z "$url" ]; then
         aviso "No se pudo abrir el vídeo" "Puede que sea solo para suscriptores o se haya borrado"
+        return 1
+    fi
+    mpv --force-media-title="$titulo" "$url" >/dev/null 2>&1
 }
 
 # Directo: streamlink → mpv, y el chat en Chatterino

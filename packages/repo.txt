@@ -93,5 +93,6 @@ xorg-xinput
 xorg-xrandr
 xorg-xset
 xss-lock
+yt-dlp
 zram-generator
 zsh
