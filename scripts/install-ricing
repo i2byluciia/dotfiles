@@ -1,55 +1,109 @@
 #!/bin/bash
 
 ########################################
-# Script completo de ricing para Arch
-# Rofi · Alacritty · Picom · Polybar
-# Zsh · Oh My Zsh · Plugins · Ranger · Feh
+# Instalación completa del rice en Arch (MacBook Air)
+# i3 · Polybar · Picom · Rofi · Dunst · Alacritty · Zsh
+# Tema blanco y negro con toques morados
+#
+# Uso: ~/.dotfiles/scripts/install-ricing
+# (pide la contraseña de sudo; se puede ejecutar varias veces)
 ########################################
 
 set -e
 
-# Ruta de Oh My Zsh
-ZSH_CUSTOM=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
+DOTFILES="$HOME/.dotfiles"
 
-echo "🚀 Iniciando instalación de entorno de ricing..."
-
-# --------------------------------------------------
-# Actualizar sistema
-# --------------------------------------------------
-echo "🔄 Actualizando sistema..."
-sudo pacman -Syu --noconfirm
+echo "🚀 Iniciando instalación del entorno..."
 
 # --------------------------------------------------
-# Instalar paquetes base
+# 1. Paquetes de los repos oficiales
 # --------------------------------------------------
-echo "✨ Instalando paquetes..."
-sudo pacman -S --noconfirm --needed \
-    rofi \
-    alacritty \
-    picom \
-    polybar \
-    zsh \
-    ranger \
-    feh \
-    git \
-    curl \
-    dunst \
-    libnotify
+echo "🔄 Actualizando sistema e instalando paquetes..."
+sudo pacman -Syu --needed \
+    i3-wm polybar picom rofi dunst libnotify feh \
+    alacritty zsh starship eza bat ranger git curl \
+    xss-lock dex brightnessctl flameshot \
+    network-manager-applet blueman libpulse pavucontrol \
+    xorg-xset xorg-setxkbmap xorg-xinput xf86-input-libinput \
+    ttf-jetbrains-mono-nerd \
+    papirus-icon-theme \
+    tlp udisks2 udiskie \
+    lightdm lightdm-gtk-greeter
 
 # --------------------------------------------------
-# Instalar Oh My Zsh
+# 2. Paquetes de AUR (necesita yay)
 # --------------------------------------------------
-echo "🐚 Instalando Oh My Zsh..."
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    RUNZSH=no CHSH=no sh -c \
-    "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-else
-    echo "ℹ️  Oh My Zsh ya está instalado."
+if ! command -v yay >/dev/null; then
+    echo "📦 Instalando yay..."
+    sudo pacman -S --needed base-devel
+    tmp=$(mktemp -d)
+    git clone https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin"
+    (cd "$tmp/yay-bin" && makepkg -si)
+    rm -rf "$tmp"
 fi
+
+# - betterlockscreen usa i3lock-color, que sustituye a i3lock
+# - orchis-theme-git trae la variante morada (el paquete oficial solo la azul)
+# (yay preguntará si quieres reemplazar i3lock / orchis-theme: responde "s")
+echo "🔒 Instalando paquetes de AUR..."
+yay -S --needed betterlockscreen papirus-folders bibata-cursor-theme-bin orchis-theme-git
+
+# --------------------------------------------------
+# 3. Sistema: batería, touchpad, teclado, inicio de sesión
+# (se copian, no se enlazan: el sistema no puede leer tu carpeta personal)
+# --------------------------------------------------
+echo "🔋 Activando TLP (ahorro de batería)..."
+sudo systemctl enable --now tlp.service
+# TLP gestiona la radio WiFi/Bluetooth: evitar conflicto con systemd-rfkill
+sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
+
+echo "🖱️  Configurando touchpad..."
+sudo mkdir -p /etc/X11/xorg.conf.d
+sudo install -Dm644 "$DOTFILES/xorg/30-touchpad.conf" /etc/X11/xorg.conf.d/30-touchpad.conf
+
+echo "⌨️  Configurando teclado español (los dos ⌥ Option como AltGr)..."
+# Escritorio y pantalla de login
+sudo install -Dm644 "$DOTFILES/xorg/00-keyboard.conf" /etc/X11/xorg.conf.d/00-keyboard.conf
+# Teclado de la consola de texto
+sudo localectl set-keymap es
+
+echo "🔑 Configurando pantalla de inicio de sesión (LightDM)..."
+sudo install -Dm644 "$DOTFILES/wallpaper/frieren.png" /usr/share/backgrounds/dotfiles/frieren.png
+sudo install -Dm644 "$DOTFILES/lightdm/50-i3.conf" /etc/lightdm/lightdm.conf.d/50-i3.conf
+sudo install -Dm644 "$DOTFILES/lightdm/lightdm-gtk-greeter.conf" /etc/lightdm/lightdm-gtk-greeter.conf
+# Se activa en el próximo arranque (no corta la sesión actual)
+sudo systemctl enable lightdm.service
+
+# --------------------------------------------------
+# 4. Zsh: Oh My Zsh + plugins + shell por defecto
+# --------------------------------------------------
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+    echo "🐚 Instalando Oh My Zsh..."
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
+        "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+"$DOTFILES/scripts/install_plugins_zsh.sh"
+
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
+    echo "🐚 Poniendo zsh como shell por defecto..."
+    chsh -s /usr/bin/zsh
+fi
+
+# --------------------------------------------------
+# 5. Enlazar configuraciones
+# --------------------------------------------------
+"$DOTFILES/scripts/links.sh"
+
+# --------------------------------------------------
+# 6. Tema: carpetas moradas y caché de la pantalla de bloqueo
+# --------------------------------------------------
+echo "🎨 Aplicando tema..."
+sudo papirus-folders -C violet --theme Papirus-Light || true
+betterlockscreen -u "$DOTFILES/wallpaper/frieren.png" --fx blur
 
 # --------------------------------------------------
 # Final
 # --------------------------------------------------
 echo ""
-echo "🎉 Instalación completada con éxito."
-echo "🔁 Reinicia la terminal o ejecuta: source ~/.zshrc"
+echo "🎉 Instalación completada."
+echo "🔁 Reinicia el portátil para aplicarlo todo (verás la nueva pantalla de inicio)."

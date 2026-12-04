@@ -2,6 +2,7 @@
 
 ########################################
 # Dotfiles installer — symlinks seguros
+# Se puede ejecutar varias veces sin problema
 ########################################
 
 set -e
@@ -14,8 +15,7 @@ BACKUP="$HOME/.dotfiles_backup"
 
 echo "🔗 Aplicando dotfiles desde: $DOTFILES"
 
-mkdir -p "$BACKUP"
-mkdir -p "$HOME/.config"
+mkdir -p "$BACKUP" "$HOME/.config"
 
 # --------------------------------------------------
 # Función de enlace con backup
@@ -29,60 +29,52 @@ link() {
         return
     fi
 
+    # Ya enlazado correctamente: no tocar
+    if [ -L "$DEST" ] && [ "$(readlink "$DEST")" = "$SRC" ]; then
+        echo "✔️  $DEST"
+        return
+    fi
+
     if [ -e "$DEST" ] || [ -L "$DEST" ]; then
         TS=$(date +"%Y%m%d-%H%M%S")
         echo "📦 Backup de $DEST"
         mv "$DEST" "$BACKUP/$(basename "$DEST").$TS"
     fi
 
+    mkdir -p "$(dirname "$DEST")"
     echo "➡️  $DEST → $SRC"
     ln -sfn "$SRC" "$DEST"
 }
 
 # --------------------------------------------------
-# ZSH
+# Terminal y shell
 # --------------------------------------------------
-link "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
+link "$DOTFILES/zsh/zshrc"                 "$HOME/.zshrc"
+link "$DOTFILES/alacritty"                 "$HOME/.config/alacritty"
+link "$DOTFILES/starship/starship.toml"    "$HOME/.config/starship.toml"
+link "$DOTFILES/ranger"                    "$HOME/.config/ranger"
 
 # --------------------------------------------------
-# Alacritty
+# Escritorio
 # --------------------------------------------------
-link "$DOTFILES/alacritty" "$HOME/.config/alacritty"
+link "$DOTFILES/i3"                        "$HOME/.config/i3"
+link "$DOTFILES/picom/picom.conf"          "$HOME/.config/picom/picom.conf"
+link "$DOTFILES/polybar"                   "$HOME/.config/polybar"
+link "$DOTFILES/rofi"                      "$HOME/.config/rofi"
+link "$DOTFILES/dunst"                     "$HOME/.config/dunst"
+link "$DOTFILES/betterlockscreen"          "$HOME/.config/betterlockscreen"
 
 # --------------------------------------------------
-# i3
+# Tema GTK, iconos y cursor
 # --------------------------------------------------
-link "$DOTFILES/i3" "$HOME/.config/i3"
-
-# --------------------------------------------------
-# Picom
-# --------------------------------------------------
-mkdir -p "$HOME/.config/picom"
-link "$DOTFILES/picom/picom.conf" "$HOME/.config/picom/picom.conf"
-
-# --------------------------------------------------
-# Polybar
-# --------------------------------------------------
-link "$DOTFILES/polybar" "$HOME/.config/polybar"
-
-# --------------------------------------------------
-# Ranger
-# --------------------------------------------------
-link "$DOTFILES/ranger" "$HOME/.config/ranger"
-
-# --------------------------------------------------
-# Rofi
-# --------------------------------------------------
-link "$DOTFILES/rofi" "$HOME/.config/rofi"
-
-# --------------------------------------------------
-# Dunst
-# --------------------------------------------------
-link "$DOTFILES/dunst" "$HOME/.config/dunst"
+link "$DOTFILES/gtk/gtk-3.0/settings.ini"  "$HOME/.config/gtk-3.0/settings.ini"
+link "$DOTFILES/gtk/gtk-4.0/settings.ini"  "$HOME/.config/gtk-4.0/settings.ini"
+link "$DOTFILES/gtk/gtkrc-2.0"             "$HOME/.gtkrc-2.0"
+link "$DOTFILES/gtk/icons-default/index.theme" "$HOME/.icons/default/index.theme"
 
 # --------------------------------------------------
 # Final
 # --------------------------------------------------
 echo ""
 echo "✅ Dotfiles enlazados correctamente."
-echo "📦 Backups guardados en: $BACKUP"
+echo "📦 Backups (si hubo) en: $BACKUP"

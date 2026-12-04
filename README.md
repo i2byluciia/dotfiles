@@ -1,0 +1,64 @@
+# dotfiles
+
+Mi escritorio en Arch Linux (MacBook Air): **i3 · Polybar · Picom · Rofi · Dunst · Alacritty · Zsh**,
+en blanco y negro con toques morados.
+
+## Instalar en un sistema nuevo
+
+Partiendo de un Arch recién instalado (base, red, usuario con `sudo` y `git`):
+
+```bash
+# 0. Si no hay WiFi todavía: conecta un cable USB-Ethernet.
+#    El WiFi del MacBook necesita el driver broadcom-wl-dkms (va en la lista de paquetes).
+
+# 1. Descargar los dotfiles
+git clone https://github.com/i2byluciia/dotfiles ~/.dotfiles
+
+# 2. Instalar TODO: escritorio, tema, teclado, touchpad, batería, login
+#    y tus programas (Chrome, VS Code, Spotify, Discord, VirtualBox...)
+~/.dotfiles/scripts/dotfiles install
+
+# 3. Reiniciar
+reboot
+```
+
+## El comando `dotfiles`
+
+| Comando | Qué hace |
+|---|---|
+| `dotfiles sync` | Guarda tus cambios y la lista de programas en GitHub |
+| `dotfiles update` | Trae los cambios de GitHub y los aplica |
+| `dotfiles status` | Muestra qué ha cambiado desde el último sync |
+| `dotfiles reload` | Recarga i3, polybar y dunst tras editar una config |
+| `dotfiles install` | Instala todo en un sistema nuevo |
+
+Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la otra.
+
+## Scripts
+
+| Script | Qué hace |
+|---|---|
+| `scripts/dotfiles` | El comando `dotfiles` (llama a los demás) |
+| `scripts/install-ricing` | Instala y configura todo el escritorio (se puede repetir sin problema) |
+| `scripts/install-apps.sh` | Instala los programas de `packages/` |
+| `scripts/save-packages.sh` | Guarda la lista de programas instalados en `packages/` |
+| `scripts/links.sh` | Enlaza las configuraciones en `~/.config` (lo llama `install-ricing`) |
+| `scripts/autostart.sh` | Se ejecuta al iniciar i3: teclado, applets, pendrives... |
+| `scripts/lock.sh` | Pantalla de bloqueo |
+| `scripts/powermenu.sh` | Menú de apagar / reiniciar / bloquear |
+| `scripts/volume.sh`, `scripts/brightness.sh` | Teclas de volumen y brillo con notificación |
+
+## Atajos principales (⌘ = tecla Super)
+
+| Atajo | Acción |
+|---|---|
+| ⌘ + Enter | Terminal |
+| ⌘ + D | Lanzador de apps (rofi) |
+| ⌘ + F | Archivos (ranger) |
+| ⌘ + 1…0 | Cambiar de escritorio |
+| ⌘ + Shift + Q | Cerrar ventana |
+| ⌘ + Esc | Bloquear pantalla |
+| ⌘ + Shift + S | Captura de pantalla |
+| F1/F2 · F5/F6 · F10–F12 | Brillo · luz del teclado · volumen |
+
+Escritorios fijos: **2** Chrome · **3** VS Code · **4** Discord · **5** Spotify · **6** VirtualBox

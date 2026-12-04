@@ -1,0 +1,3 @@
+# Cursor por defecto para X11 (escritorio, i3, apps no GTK)
+[Icon Theme]
+Inherits=Bibata-Modern-Classic

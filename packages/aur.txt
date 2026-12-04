@@ -1,0 +1,8 @@
+betterlockscreen
+bibata-cursor-theme-bin
+google-chrome
+oracle-instantclient-basic
+orchis-theme-git
+papirus-folders
+spotify
+visual-studio-code-bin

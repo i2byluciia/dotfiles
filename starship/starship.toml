@@ -1,0 +1,51 @@
+# Prompt de Starship — blanco y negro con toques morados
+# Se ve así:   ~/.dotfiles  main ✚1  took 3s
+#              ❯
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+format = """
+$directory$git_branch$git_status$python$nodejs$cmd_duration
+$character"""
+
+[directory]
+style = "bold #1A1A1A"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "#E64553"
+
+[git_branch]
+symbol = " "
+style = "bold #8839EF"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#8839EF"
+format = "([$all_status$ahead_behind]($style) )"
+modified = "✚$count"
+untracked = "?$count"
+staged = "●$count"
+deleted = "✖$count"
+ahead = "⇡$count"
+behind = "⇣$count"
+
+[python]
+symbol = " "
+style = "#888888"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = " "
+style = "#888888"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#888888"
+format = "[took $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold #8839EF)"
+error_symbol = "[❯](bold #E64553)"

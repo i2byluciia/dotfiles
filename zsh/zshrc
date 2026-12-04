@@ -8,7 +8,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+ZSH_THEME=""  # el prompt lo pone Starship (ver abajo)
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -102,3 +102,27 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+
+# ==========================================================
+#   PERSONAL
+# ==========================================================
+
+# Comando "dotfiles" (install / sync / update / status / reload)
+export PATH="$HOME/.dotfiles/scripts:$PATH"
+
+# Prompt: Starship (config en ~/.config/starship.toml)
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# ls con iconos y colores (eza)
+if command -v eza >/dev/null; then
+    alias ls='eza --icons --group-directories-first'
+    alias ll='eza -l --icons --group-directories-first --git'
+    alias la='eza -la --icons --group-directories-first --git'
+    alias tree='eza --tree --icons'
+fi
+
+# cat con colores (bat). Tema claro porque la terminal es blanca
+if command -v bat >/dev/null; then
+    export BAT_THEME="GitHub"
+    alias cat='bat --paging=never --style=plain'
+fi

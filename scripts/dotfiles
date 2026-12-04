@@ -1,0 +1,70 @@
+#!/bin/bash
+########################################
+# dotfiles — un solo comando para todo
+#
+#   dotfiles install   Sistema nuevo: escritorio + programas + enlaces
+#   dotfiles sync      Guarda tus cambios y la lista de programas en GitHub
+#   dotfiles update    Trae cambios de GitHub y los aplica
+#   dotfiles status    Qué ha cambiado desde el último sync
+#   dotfiles reload    Recarga i3, polybar y dunst (tras editar configs)
+########################################
+
+set -e
+DOTFILES="$HOME/.dotfiles"
+S="$DOTFILES/scripts"
+cd "$DOTFILES"
+
+reload() {
+    echo "🔁 Recargando escritorio..."
+    i3-msg -q restart 2>/dev/null || true      # restart (no reload) relanza polybar
+    dunstctl reload 2>/dev/null || true
+    echo "✅ Recargado"
+}
+
+case "$1" in
+    install)
+        "$S/install-ricing"
+        "$S/install-apps.sh"
+        echo ""
+        echo "🎉 Todo instalado. Reinicia el portátil para aplicarlo."
+        ;;
+
+    sync)
+        "$S/save-packages.sh" >/dev/null
+        echo "⬇️  Trayendo cambios de GitHub..."
+        git pull --rebase --autostash -q
+        git add -A
+        if git diff --cached --quiet; then
+            echo "✅ No hay cambios nuevos que guardar"
+        else
+            echo "📝 Cambios:"
+            git diff --cached --stat | sed 's/^/   /'
+            git commit -q -m "Sync $(date '+%Y-%m-%d %H:%M') desde $(cat /etc/hostname 2>/dev/null || hostname)"
+        fi
+        echo "⬆️  Subiendo a GitHub..."
+        git push -q
+        echo "✅ Sincronizado"
+        ;;
+
+    update)
+        echo "⬇️  Trayendo cambios de GitHub..."
+        git pull --rebase --autostash
+        "$S/links.sh" >/dev/null
+        reload
+        echo "💡 Si se añadieron programas nuevos: dotfiles install"
+        ;;
+
+    status)
+        git fetch -q 2>/dev/null || true
+        git status -sb
+        ;;
+
+    reload)
+        reload
+        ;;
+
+    *)
+        sed -n '3,9p' "$0" | sed 's/^# \{0,1\}//'
+        exit 1
+        ;;
+esac

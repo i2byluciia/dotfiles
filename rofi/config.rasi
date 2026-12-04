@@ -13,10 +13,12 @@ configuration {
     bg-glass: #FFFFFF50; 
     
     /* Texto oscuro (casi negro) para que se lea bien sobre blanco */
-    text-color-main: #1E1E2E; 
+    text-color-main: #1A1A1A; 
     
-    /* Color de selección (un gris suave o el que prefieras) */
-    bg-selected: #00000015; 
+    /* Paleta: blanco y negro con toques morados */
+    morado: #8839EF;
+    /* Selección: morado translúcido */
+    bg-selected: #8839EF30; 
 
     /* Transparencia total para elementos internos */
     transparent: #00000000;
@@ -56,12 +58,12 @@ inputbar {
 
 prompt {
     padding: 0 10px 0 0;
-    text-color: @text-color-main;
+    text-color: @morado;
 }
 
 entry {
     placeholder: "Buscar...";
-    placeholder-color: #555555;
+    placeholder-color: #888888;
     text-color: @text-color-main;
 }
 
@@ -82,7 +84,9 @@ element {
 /* Cuando seleccionas un elemento */
 element selected {
     background-color: @bg-selected; /* Fondo gris suave al seleccionar */
-    text-color: #000000; /* Texto negro puro al seleccionar */
+    text-color: #1A1A1A; /* Texto negro al seleccionar */
+    border: 0 0 0 3px;   /* Barrita morada a la izquierda */
+    border-color: @morado;
 }
 
 /* Iconos */

@@ -26,15 +26,23 @@ exec --no-startup-id dex --autostart --environment i3
 # The combination of xss-lock, nm-applet and pactl is a popular choice, so
 # they are included here as an example. Modify as you see fit.
 
-# xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
-# screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+# Bloqueo de pantalla: xss-lock lanza scripts/lock.sh al suspender,
+# tras 5 min de inactividad (xset s en autostart.sh) o con "loginctl lock-session"
+exec --no-startup-id xss-lock --transfer-sleep-lock -- ~/.dotfiles/scripts/lock.sh
 
-# Teclas de volumen (polybar se actualiza solo)
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+# Teclas de brillo de pantalla (F1/F2 en el MacBook)
+bindsym XF86MonBrightnessUp   exec --no-startup-id ~/.dotfiles/scripts/brightness.sh screen up
+bindsym XF86MonBrightnessDown exec --no-startup-id ~/.dotfiles/scripts/brightness.sh screen down
+
+# Luz del teclado (F5/F6 en el MacBook)
+bindsym XF86KbdBrightnessUp   exec --no-startup-id ~/.dotfiles/scripts/brightness.sh kbd up
+bindsym XF86KbdBrightnessDown exec --no-startup-id ~/.dotfiles/scripts/brightness.sh kbd down
+
+# Teclas de volumen (F10/F11/F12 en el MacBook): tope en 100% y notificación
+bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.dotfiles/scripts/volume.sh up
+bindsym XF86AudioLowerVolume exec --no-startup-id ~/.dotfiles/scripts/volume.sh down
+bindsym XF86AudioMute        exec --no-startup-id ~/.dotfiles/scripts/volume.sh mute
+bindsym XF86AudioMicMute     exec --no-startup-id ~/.dotfiles/scripts/volume.sh micmute
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -205,12 +213,15 @@ exec --no-startup-id dunst
 #Ejecutar autostart
 exec --no-startup-id /home/aiizu/.dotfiles/scripts/autostart.sh
 
+#Bloquear pantalla
+bindsym $mod+Escape exec --no-startup-id loginctl lock-session
+
 #Capturas de pantalla
 bindsym $mod+shift+s exec --no-startup-id flameshot gui
 
 
 # ==========================================================
-#   ESTILO "CRISTAL HIELO" (High Contrast)
+#   ESTILO CRISTAL: BLANCO Y NEGRO + MORADO
 # ==========================================================
 
 # --- GAPS (ESPACIADO) ---
@@ -229,30 +240,46 @@ gaps top 55
 default_border pixel 2
 default_floating_border pixel 2
 
-# --- PALETA DE COLORES "ICE" ---
-# Definimos variables para que sea fácil cambiar luego
-set $blanco_puro  #FFFFFF
-set $negro        #000000
+# --- PALETA: BLANCO Y NEGRO CON TOQUES MORADOS ---
+# (la misma en polybar, rofi, dunst, alacritty, GTK, bloqueo y prompt)
+set $blanco       #FFFFFF
+set $negro        #1A1A1A
+set $gris_claro   #E0E0E0
 set $gris_medio   #888888
 set $gris_oscuro  #333333
-set $alerta       #FF5555
+set $morado       #8839EF
+set $morado_suave #CBA6F7
+set $alerta       #E64553
 
-# --- CONFIGURACIÓN DE COLORES DE VENTANAS ---
-# Formato:              Borde        Fondo        Texto    Indicador    Borde_Hijo
+# --- COLORES DE VENTANAS ---
+# Formato:              Borde        Fondo        Texto       Indicador     Borde_Hijo
 
-# 1. Ventana ENFOCO (La que usas): Borde blanco brillante
-client.focused          $blanco_puro $blanco_puro $negro   $blanco_puro $blanco_puro
+# 1. Ventana con foco: borde morado
+client.focused          $morado      $morado      $blanco     $morado_suave $morado
 
-# 2. Ventana ENFOCO pero en otro monitor (si tienes 2 pantallas)
-client.focused_inactive $gris_oscuro $gris_oscuro $gris_medio $gris_oscuro $gris_oscuro
+# 2. Con foco pero en otro monitor
+client.focused_inactive $gris_oscuro $gris_oscuro $gris_claro $gris_oscuro  $gris_oscuro
 
-# 3. Ventanas SIN FOCO (Fondo): Gris oscuro para que no molesten
-client.unfocused        $gris_oscuro $gris_oscuro $gris_medio $gris_oscuro $gris_oscuro
+# 3. Sin foco: gris oscuro para que no molesten
+client.unfocused        $gris_oscuro $gris_oscuro $gris_medio $gris_oscuro  $gris_oscuro
 
-# 4. Ventana URGENTE (Notificación): Un rojo suave o alerta
-client.urgent           $alerta      $alerta      $blanco_puro $alerta      $alerta
+# 4. Urgente
+client.urgent           $alerta      $alerta      $blanco     $alerta       $alerta
 
-# 5. Placeholder (Casi no se usa)
-client.placeholder      $negro       $negro       $blanco_puro $negro       $negro
+# 5. Placeholder (casi no se usa)
+client.placeholder      $negro       $negro       $blanco     $negro        $negro
 
-client.background       #ffffff
+client.background       $blanco
+
+# ==========================================================
+#   CADA APP EN SU ESCRITORIO
+# ==========================================================
+# Al abrirla, la app va a su escritorio y te lleva con ella
+assign [class="^Google-chrome$"]  $ws2
+assign [class="^Code$"]           $ws3
+assign [class="^discord$"]        $ws4
+assign [class="(?i)virtualbox"]   $ws6
+# Spotify pone su nombre tarde, por eso se mueve con for_window
+for_window [class="^Spotify$"]    move to workspace $ws5
+
+for_window [class="^Google-chrome$|^Code$|^discord$|^Spotify$|(?i)virtualbox"] focus

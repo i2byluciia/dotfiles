@@ -16,8 +16,9 @@ confirmar() {
 }
 
 case "$elegido" in
-    "$bloquear")   i3lock -c 000000 ;;
-    "$suspender")  i3lock -c 000000 && systemctl suspend ;;
+    # xss-lock (i3/config) se encarga de bloquear, también al suspender
+    "$bloquear")   loginctl lock-session ;;
+    "$suspender")  systemctl suspend ;;
     "$salir")      confirmar "Cerrar sesión" && i3-msg exit ;;
     "$reiniciar")  confirmar "Reiniciar" && systemctl reboot ;;
     "$apagar")     confirmar "Apagar" && systemctl poweroff ;;

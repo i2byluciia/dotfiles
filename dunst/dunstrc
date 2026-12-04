@@ -13,6 +13,8 @@
     transparency = 0   # Dejamos que el color alpha maneje la transparencia
     frame_color = "#FFFFFF"
     frame_width = 2
+    # Barra de progreso (volumen, brillo...) en morado
+    highlight = "#8839EF"
     corner_radius = 12 # Bordes redondeados como Rofi
     
     # Espaciado interno
@@ -39,18 +41,19 @@
 [urgency_low]
     # Blanco con transparencia (CC = 80%)
     background = "#FFFFFFCC"
-    foreground = "#000000"
+    foreground = "#1A1A1A"
     timeout = 10
 
 [urgency_normal]
-    # Blanco con transparencia (CC = 80%)
+    # Blanco con transparencia (CC = 80%) y borde morado
     background = "#FFFFFFCC"
-    foreground = "#000000"
+    frame_color = "#8839EF"
+    foreground = "#1A1A1A"
     timeout = 10
 
 [urgency_critical]
     # Un rojo muy suave y cristalino para errores
     background = "#FFCCCCEE"
-    foreground = "#000000"
-    frame_color = "#FF0000"
+    foreground = "#1A1A1A"
+    frame_color = "#E64553"
     timeout = 0

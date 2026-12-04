@@ -13,10 +13,18 @@ run() {
 }
 
 # --------------------------------------------------
-# Teclado
+# Teclado: español, con los dos ⌥ Option como AltGr (como en Mac)
+# Lo fija de forma permanente /etc/X11/xorg.conf.d/00-keyboard.conf
+# (install-ricing); esto es solo un respaldo para esta sesión
 # --------------------------------------------------
-setxkbmap es &
+setxkbmap -model pc105 -layout es -option "" -option lv3:alt_switch &
 xset r rate 300 50 &
+
+# --------------------------------------------------
+# Bloqueo automático: tras 5 min sin actividad se activa el
+# "salvapantallas" y xss-lock (en i3/config) bloquea la pantalla
+# --------------------------------------------------
+xset s 300 5 &
 
 # --------------------------------------------------
 # NetworkManager
@@ -27,5 +35,10 @@ run nm-applet
 # Bluetooth
 # --------------------------------------------------
 run blueman-applet
+
+# --------------------------------------------------
+# Pendrives y discos USB: se montan solos y avisan con una notificación
+# --------------------------------------------------
+command -v udiskie >/dev/null && run udiskie --automount --notify --no-tray
 
 echo "🚀 Autostart de sesión ejecutado"
