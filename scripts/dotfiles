@@ -62,6 +62,12 @@ case "$1" in
         else
             sudo pacman -Syu
         fi
+        # Spotify borra el tema de Spicetify al actualizarse: volver a aplicarlo
+        if command -v spicetify >/dev/null && [ -d /opt/spotify ]; then
+            echo "🎵 Reaplicando el tema de Spotify..."
+            sudo chmod a+wr /opt/spotify && sudo chmod -R a+wr /opt/spotify/Apps
+            spicetify backup apply >/dev/null 2>&1 || spicetify restore backup apply >/dev/null 2>&1
+        fi
         # Refrescar el aviso de la barra
         "$S/updates.sh" comprobar >/dev/null 2>&1 &
         echo "✅ Sistema al día"

@@ -7,5 +7,7 @@ oracle-instantclient-basic
 orchis-theme-git
 papirus-folders
 qlcplus4-bin
+spicetify-cli
 spotify
+vesktop-bin
 visual-studio-code-bin

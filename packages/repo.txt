@@ -17,6 +17,7 @@ dmenu
 dunst
 efibootmgr
 eza
+fastfetch
 feh
 ffmpegthumbnailer
 file-roller
