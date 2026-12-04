@@ -107,8 +107,9 @@ source $ZSH/oh-my-zsh.sh
 #   PERSONAL
 # ==========================================================
 
-# Comando "dotfiles" (install / sync / update / status / reload)
-export PATH="$HOME/.dotfiles/scripts:$PATH"
+# Programas instalados en tu usuario (claude, etc.) y el comando "dotfiles"
+# (con LightDM nadie añade ~/.local/bin al PATH, así que lo hacemos aquí)
+export PATH="$HOME/.local/bin:$HOME/.dotfiles/scripts:$PATH"
 
 # "rice": continuar la conversación con Claude sobre el escritorio
 # (Claude guarda las conversaciones por carpeta, y esta vive en ~/.config)
