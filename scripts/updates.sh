@@ -14,7 +14,7 @@ command -v yay >/dev/null && aur=$(yay -Qua 2>/dev/null | wc -l)
 total=$((repo + aur))
 
 if [ "$total" -gt 0 ]; then
-    echo "%{F#A79DDA}%{F-} $total"
+    echo "%{F#A79DDA}󰚰%{F-} $total"
 else
     echo ""
 fi

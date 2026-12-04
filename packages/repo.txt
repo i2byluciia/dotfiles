@@ -36,6 +36,7 @@ lightdm-gtk-greeter
 linux
 linux-firmware
 linux-headers
+maim
 mkcert
 nano
 network-manager-applet
@@ -44,6 +45,7 @@ nmap
 noto-fonts
 noto-fonts-emoji
 ntfs-3g
+pacman-contrib
 papirus-icon-theme
 pavucontrol
 picom
@@ -78,6 +80,7 @@ virtualbox
 virtualbox-host-dkms
 wget
 wireplumber
+xclip
 xf86-video-fbdev
 xf86-video-vesa
 xorg-server
