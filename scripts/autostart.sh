@@ -41,4 +41,9 @@ run blueman-applet
 # --------------------------------------------------
 command -v udiskie >/dev/null && run udiskie --automount --notify --no-tray
 
+# --------------------------------------------------
+# Avisos de batería baja (15%) y crítica (5%)
+# --------------------------------------------------
+pgrep -f battery-alert.sh >/dev/null || "$HOME/.dotfiles/scripts/battery-alert.sh" &
+
 echo "🚀 Autostart de sesión ejecutado"
