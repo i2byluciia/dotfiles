@@ -64,6 +64,7 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 | ⌘ + M | Tarjeta de la música (carátula y controles) |
 | ⌘ + T | Twitch en mpv: directo (con chat en Chatterino) o vídeos anteriores |
 | ⌘ + D → Crunchyroll | Crunchyroll en su propia ventana (escritorio 7) |
+| ⌘ + 8 | QLC+ (control de luces) se abre en este escritorio |
 | F7 · F8 · F9 | Anterior · pausa · siguiente |
 | ⌘ + Esc | Bloquear pantalla |
 | ⌘ + Shift + S | Captura de pantalla |

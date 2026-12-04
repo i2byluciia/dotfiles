@@ -109,6 +109,7 @@ source $ZSH/oh-my-zsh.sh
 
 # Programas instalados en tu usuario (claude, etc.) y el comando "dotfiles"
 # (con LightDM nadie añade ~/.local/bin al PATH, así que lo hacemos aquí)
+export QT_QPA_PLATFORMTHEME=qt6ct
 export PATH="$HOME/.local/bin:$HOME/.dotfiles/scripts:$PATH"
 
 # "rice": continuar la conversación con Claude sobre el escritorio

@@ -56,6 +56,8 @@ link "$DOTFILES/ranger"                    "$HOME/.config/ranger"
 link "$DOTFILES/btop"                      "$HOME/.config/btop"
 link "$DOTFILES/chrome/chrome-flags.conf"  "$HOME/.config/chrome-flags.conf"
 link "$DOTFILES/mpv"                       "$HOME/.config/mpv"
+link "$DOTFILES/qt6ct"                     "$HOME/.config/qt6ct"
+link "$DOTFILES/x/xprofile"                "$HOME/.xprofile"
 link "$DOTFILES/applications/crunchyroll.desktop" "$HOME/.local/share/applications/crunchyroll.desktop"
 
 # --------------------------------------------------

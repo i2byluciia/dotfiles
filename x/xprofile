@@ -1,0 +1,3 @@
+# ~/.xprofile — lo lee LightDM al iniciar sesión (antes de arrancar i3)
+# Programas Qt (QLC+, Chatterino...) con el tema oscuro de qt6ct
+export QT_QPA_PLATFORMTHEME=qt6ct

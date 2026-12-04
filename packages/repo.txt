@@ -57,6 +57,7 @@ pipewire-pulse
 playerctl
 polybar
 prismlauncher
+qt6ct
 ranger
 reflector
 rofi

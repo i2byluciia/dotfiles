@@ -284,6 +284,7 @@ assign [class="^Google-chrome$" instance="crunchyroll"]      $ws7
 assign [class="^Code$"]           $ws3
 assign [class="^discord$"]        $ws4
 assign [class="(?i)virtualbox"]   $ws6
+assign [class="^Q Light Controller Plus$"] $ws8
 # Spotify pone su nombre tarde, por eso se mueve con for_window
 for_window [class="^Spotify$"]    move to workspace $ws5
 
