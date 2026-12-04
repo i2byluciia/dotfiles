@@ -1,0 +1,123 @@
+/* ==========================================================
+   GTK3 — retoques con la paleta del escritorio (por encima de Orchis)
+   paper F5F1E8 · charcoal 343434 · soft-grey D6D6D6
+   velvet 514575 · royal-violet 7166A6 · lavender A79DDA
+   Solo afecta a Thunar (ventanas con la clase .thunar)
+   ========================================================== */
+
+@define-color fondo        #2B2B2B;
+@define-color tarjeta      #343434;
+@define-color tarjeta_alta #3D3D3D;
+@define-color velvet       #514575;
+@define-color violeta      #7166A6;
+@define-color lavanda      #A79DDA;
+@define-color texto        #F5F1E8;
+@define-color gris         #D6D6D6;
+@define-color apagado      #8C8C8C;
+
+/* ---------- Ventana y zona de archivos ---------- */
+window.thunar,
+window.thunar .view,
+window.thunar iconview,
+window.thunar treeview.view {
+    background-color: @fondo;
+    color: @texto;
+}
+window.thunar .view:selected,
+window.thunar iconview:selected,
+window.thunar treeview.view:selected {
+    background-color: @velvet;
+    color: @texto;
+    border-radius: 6px;
+}
+window.thunar .view:hover,
+window.thunar iconview:hover { background-color: alpha(@lavanda, 0.08); }
+window.thunar rubberband,
+window.thunar .rubberband {
+    background-color: alpha(@lavanda, 0.18);
+    border: 1px solid @lavanda;
+}
+/* Cabeceras de la vista en lista */
+window.thunar treeview.view header button {
+    background-color: @tarjeta;
+    color: @apagado;
+    border-bottom: 1px solid @velvet;
+}
+
+/* ---------- Panel lateral ---------- */
+window.thunar .sidebar,
+window.thunar .sidebar .view,
+window.thunar .sidebar treeview.view,
+window.thunar placessidebar,
+window.thunar placessidebar list {
+    background-color: @tarjeta;
+    color: @gris;
+}
+window.thunar .sidebar .view:selected,
+window.thunar .sidebar treeview.view:selected,
+window.thunar placessidebar row:selected {
+    background-color: @velvet;
+    color: @texto;
+    box-shadow: inset 3px 0 0 @lavanda;
+}
+window.thunar paned > separator {
+    background-color: @velvet;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* ---------- Barra de menús, herramientas y ruta ---------- */
+window.thunar menubar,
+window.thunar toolbar,
+window.thunar .toolbar,
+window.thunar headerbar {
+    background-color: @tarjeta;
+    color: @texto;
+    border-bottom: 1px solid @velvet;
+}
+window.thunar menubar > menuitem:hover {
+    background-color: @tarjeta_alta;
+    color: @lavanda;
+}
+window.thunar toolbar button,
+window.thunar .toolbar button { color: @gris; }
+window.thunar toolbar button:hover,
+window.thunar .toolbar button:hover {
+    background-color: @tarjeta_alta;
+    color: @lavanda;
+}
+window.thunar entry {
+    background-color: @tarjeta_alta;
+    color: @texto;
+    border: 1px solid @velvet;
+    border-radius: 6px;
+    caret-color: @lavanda;
+}
+window.thunar entry:focus { border-color: @lavanda; box-shadow: none; }
+window.thunar entry selection { background-color: @violeta; color: @texto; }
+
+/* Pestañas */
+window.thunar notebook > header {
+    background-color: @tarjeta;
+    border-bottom: 1px solid @velvet;
+}
+window.thunar notebook > header tab { color: @apagado; }
+window.thunar notebook > header tab:checked {
+    color: @texto;
+    box-shadow: inset 0 -2px 0 @lavanda;
+}
+
+/* ---------- Barra de estado ---------- */
+window.thunar statusbar,
+window.thunar .statusbar {
+    background-color: @tarjeta;
+    color: @apagado;
+    border-top: 1px solid @velvet;
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+window.thunar scrollbar slider {
+    background-color: @velvet;
+    border-radius: 6px;
+}
+window.thunar scrollbar slider:hover { background-color: @violeta; }

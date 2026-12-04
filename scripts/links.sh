@@ -85,6 +85,7 @@ link "$DOTFILES/thunar"                    "$HOME/.config/Thunar"
 # Tema GTK, iconos y cursor
 # --------------------------------------------------
 link "$DOTFILES/gtk/gtk-3.0/settings.ini"  "$HOME/.config/gtk-3.0/settings.ini"
+link "$DOTFILES/gtk/gtk-3.0/gtk.css"       "$HOME/.config/gtk-3.0/gtk.css"
 link "$DOTFILES/gtk/gtk-4.0/settings.ini"  "$HOME/.config/gtk-4.0/settings.ini"
 link "$DOTFILES/gtk/gtkrc-2.0"             "$HOME/.gtkrc-2.0"
 link "$DOTFILES/gtk/icons-default/index.theme" "$HOME/.icons/default/index.theme"
