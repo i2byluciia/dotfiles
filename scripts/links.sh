@@ -55,6 +55,7 @@ link "$DOTFILES/starship/starship.toml"    "$HOME/.config/starship.toml"
 link "$DOTFILES/ranger"                    "$HOME/.config/ranger"
 link "$DOTFILES/btop"                      "$HOME/.config/btop"
 link "$DOTFILES/chrome/chrome-flags.conf"  "$HOME/.config/chrome-flags.conf"
+link "$DOTFILES/mpv"                       "$HOME/.config/mpv"
 
 # --------------------------------------------------
 # Escritorio

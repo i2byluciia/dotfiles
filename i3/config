@@ -43,6 +43,14 @@ bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.dotfiles/scripts/volume.sh 
 bindsym XF86AudioLowerVolume exec --no-startup-id ~/.dotfiles/scripts/volume.sh down
 bindsym XF86AudioMute        exec --no-startup-id ~/.dotfiles/scripts/volume.sh mute
 bindsym XF86AudioMicMute     exec --no-startup-id ~/.dotfiles/scripts/volume.sh micmute
+# Teclas de música del Mac (F7 ⏮ · F8 ⏯ · F9 ⏭) → Spotify u otro reproductor
+bindsym XF86AudioPlay  exec --no-startup-id ~/.dotfiles/scripts/musica.sh play
+bindsym XF86AudioPause exec --no-startup-id ~/.dotfiles/scripts/musica.sh play
+bindsym XF86AudioNext  exec --no-startup-id ~/.dotfiles/scripts/musica.sh siguiente
+bindsym XF86AudioPrev  exec --no-startup-id ~/.dotfiles/scripts/musica.sh anterior
+# ⌘+M: tarjeta de la música · ⌘+T: ver un canal de Twitch (ligero)
+bindsym $mod+m exec --no-startup-id ~/.dotfiles/scripts/musica.sh tarjeta
+bindsym $mod+t exec --no-startup-id ~/.dotfiles/scripts/twitch.sh
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod

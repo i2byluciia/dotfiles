@@ -6,7 +6,7 @@ killall -q polybar
 while pgrep -u $UID -x polybar >/dev/null; do sleep 0.5; done
 
 # 2. Lanzar cada isla
-for barra in izquierda reloj derecha energia; do
+for barra in izquierda musica reloj derecha energia; do
     polybar "$barra" &
 done
 
