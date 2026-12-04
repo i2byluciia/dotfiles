@@ -2,6 +2,7 @@ betterlockscreen
 bibata-cursor-theme-bin
 chatterino2-7tv-bin
 google-chrome
+mbpfan
 oracle-instantclient-basic
 orchis-theme-git
 papirus-folders
