@@ -1,0 +1,133 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Chatterino/chatterino2/master/docs/ChatterinoTheme.schema.json",
+    "metadata": {
+        "iconTheme": "light"
+    },
+    "colors": {
+        "accent": "#a79dda",
+        "messages": {
+            "backgrounds": {
+                "alternate": "#303030",
+                "regular": "#2b2b2b"
+            },
+            "disabled": "#992b2b2b",
+            "highlightAnimationEnd": "#00e6e6e6",
+            "highlightAnimationStart": "#6ee6e6e6",
+            "selection": "#40a79dda",
+            "textColors": {
+                "caret": "#a79dda",
+                "chatPlaceholder": "#8c8c8c",
+                "link": "#a79dda",
+                "regular": "#f5f1e8",
+                "system": "#8c8c8c"
+            }
+        },
+        "overlayMessages": {
+            "backgrounds": {
+                "alternate": "#32000000",
+                "regular": "transparent"
+            },
+            "disabled": "#64000000",
+            "selection": "#40a79dda",
+            "textColors": {
+                "caret": "#a79dda",
+                "chatPlaceholder": "#8c8c8c",
+                "link": "#a79dda",
+                "regular": "#f5f1e8",
+                "system": "#8c8c8c"
+            },
+            "background": "#000"
+        },
+        "scrollbars": {
+            "background": "#00000000",
+            "thumb": "#514575",
+            "thumbSelected": "#7166a6"
+        },
+        "splits": {
+            "background": "#2b2b2b",
+            "dropPreview": "#300094ff",
+            "dropPreviewBorder": "#a79dda",
+            "dropTargetRect": "#000094ff",
+            "dropTargetRectBorder": "#000094ff",
+            "header": {
+                "background": "#343434",
+                "border": "#514575",
+                "focusedBackground": "#3d3d3d",
+                "focusedBorder": "#7166a6",
+                "focusedText": "#a79dda",
+                "text": "#f5f1e8"
+            },
+            "input": {
+                "background": "#343434",
+                "backgroundPulse": "#514575",
+                "searchFailText": "#e08a8a",
+                "searchHighlightBackground": "#506e6eff",
+                "text": "#f5f1e8"
+            },
+            "messageSeperator": "#3d3d3d",
+            "resizeHandle": "#700094ff",
+            "resizeHandleBackground": "#200094ff"
+        },
+        "tabs": {
+            "liveIndicator": "#e08a8a",
+            "rerunIndicator": "#c7c715",
+            "dividerLine": "#514575",
+            "highlighted": {
+                "backgrounds": {
+                    "hover": "#343434",
+                    "regular": "#343434",
+                    "unfocused": "#343434"
+                },
+                "line": {
+                    "hover": "#a79dda",
+                    "regular": "#a79dda",
+                    "unfocused": "#a79dda"
+                },
+                "text": "#f5f1e8"
+            },
+            "newMessage": {
+                "backgrounds": {
+                    "hover": "#343434",
+                    "regular": "#343434",
+                    "unfocused": "#343434"
+                },
+                "line": {
+                    "hover": "#8c8c8c",
+                    "regular": "#8c8c8c",
+                    "unfocused": "#8c8c8c"
+                },
+                "text": "#f5f1e8"
+            },
+            "regular": {
+                "backgrounds": {
+                    "hover": "#343434",
+                    "regular": "#343434",
+                    "unfocused": "#343434"
+                },
+                "line": {
+                    "hover": "#3d3d3d",
+                    "regular": "#3d3d3d",
+                    "unfocused": "#3d3d3d"
+                },
+                "text": "#8c8c8c"
+            },
+            "selected": {
+                "backgrounds": {
+                    "hover": "#3d3d3d",
+                    "regular": "#3d3d3d",
+                    "unfocused": "#3d3d3d"
+                },
+                "line": {
+                    "hover": "#7166a6",
+                    "regular": "#7166a6",
+                    "unfocused": "#7166a6"
+                },
+                "text": "#f5f1e8"
+            }
+        },
+        "window": {
+            "background": "#2b2b2b",
+            "text": "#f5f1e8"
+        }
+    }
+}
