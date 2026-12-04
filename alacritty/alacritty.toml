@@ -1,8 +1,8 @@
 [window]
 padding = { x = 20, y = 20 }
 decorations = "none"
-# Opacidad del 85% para igualar el efecto cristal de tu Polybar
-opacity = 0.10
+# Opacidad 0-1 (la única transparencia: picom no añade otra). Más bajo = más transparente
+opacity = 0.4
 # blur = true # Descomenta si usas una versión de Alacritty que lo soporte (o confía en Picom)
 
 [font]
@@ -44,3 +44,8 @@ white   = "#BCC0CC"
 
 [terminal.shell]
 program = "/bin/zsh"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

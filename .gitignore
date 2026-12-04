@@ -1,1 +1,13 @@
-/.DS_Store
+# macOS
+.DS_Store
+
+# zsh: historial (privado) y cachés de autocompletado
+.zsh_history
+.zcompdump*
+
+# Python
+__pycache__/
+*.pyc
+
+# Backups
+*.bak

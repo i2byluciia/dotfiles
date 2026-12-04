@@ -8,8 +8,8 @@ configuration {
 
 /* Definición de colores y variables */
 * {
-    /* Fondo BLANCO con transparencia (El 'CC' al final es la opacidad aprox 80%) */
-    /* Ajusta 'CC' a '88' si lo quieres más transparente o 'EE' para más opaco */
+    /* Fondo BLANCO con transparencia (el "50" final es la opacidad, aprox 31%) */
+    /* Usa "CC" (80%) o "EE" (93%) si lo quieres más opaco */
     bg-glass: #FFFFFF50; 
     
     /* Texto oscuro (casi negro) para que se lea bien sobre blanco */

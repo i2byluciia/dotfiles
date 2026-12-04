@@ -9,7 +9,7 @@
 #
 # Please see https://i3wm.org/docs/userguide.html for a complete reference!
 
-set $mod Mod1
+set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -30,16 +30,11 @@ exec --no-startup-id dex --autostart --environment i3
 # screen before suspend. Use loginctl lock-session to lock your screen.
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
-# NetworkManager is the most popular way to manage wireless networks on Linux,
-# and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
-
-# Use pactl to adjust volume in PulseAudio.
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+# Teclas de volumen (polybar se actualiza solo)
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -99,22 +94,6 @@ bindsym $mod+shift+f fullscreen toggle
 bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
-
-# ==========================
-# BORDES Y COLORES DE VENTANAS
-# ==========================
-# Grosor de los bordes
-new_window pixel 2
-default_border pixel 2
-
-# Colores de los bordes
-# Formato: client.estado borde_fondo borde_titulo texto_fondo texto_titulo
-client.focused          #8800FF #000000 #FFFFFF #8800FF #FFFFFF
-client.focused_inactive #550099 #000000 #AAAAAA #550099 #FFFFFF
-client.unfocused        #333333 #000000 #888888 #333333 #FFFFFF
-client.urgent           #FF0000 #000000 #FFFFFF #FF0000 #FFFFFF
-client.placeholder      #000000 #000000 #FFFFFF #000000 #FFFFFF
-
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
@@ -209,7 +188,7 @@ bindsym $mod+r mode "resize"
 exec_always --no-startup-id /home/aiizu/.config/polybar/launch.sh > /tmp/polybar.log 2>&1
 
 # Ejecutar picom al iniciar i3
-exec_always --no-startup-id picom --config /home/aiizu/.config/picom/picom.conf -b
+exec --no-startup-id picom --config /home/aiizu/.config/picom/picom.conf -b
 
 #Abrir Rofi
 bindsym $mod+d exec "rofi -show drun"
@@ -218,13 +197,13 @@ bindsym $mod+d exec "rofi -show drun"
 bindsym $mod+f exec --no-startup-id alacritty -e ranger
 
 #Fondo de pantalla
-exec_always --no-startup-id feh --bg-scale /home/aiizu/.dotfiles/wallpaper/frieren.png
+exec_always --no-startup-id feh --bg-fill /home/aiizu/.dotfiles/wallpaper/frieren.png
 
 #Iniciar notificaciones
-exec_always --no-startup-id dunst
+exec --no-startup-id dunst
 
 #Ejecutar autostart
-exec_always --no-startup-id /home/aiizu/.dotfiles/scripts/autostart.sh
+exec --no-startup-id /home/aiizu/.dotfiles/scripts/autostart.sh
 
 #Capturas de pantalla
 bindsym $mod+shift+s exec --no-startup-id flameshot gui
