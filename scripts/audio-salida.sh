@@ -1,5 +1,6 @@
 #!/bin/bash
-# Elegir por dónde sale el sonido (clic derecho en el volumen de polybar)
+# Menú de sonido (clic en el volumen de polybar): elegir por dónde sale,
+# silenciar y conectar cascos.
 # Muestra altavoces, cascos conectados y los cascos emparejados que no
 # estén conectados (para conectarlos con un clic).
 
@@ -32,6 +33,12 @@ while read -r _ mac nombre; do
     nombres+=("conectar:$mac"); opciones+=("  󰂯  Conectar $nombre")
 done < <(bluetoothctl devices Paired 2>/dev/null)
 
+if [ "$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')" = "yes" ] || \
+   [ "$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')" = "sí" ]; then
+    nombres+=("silencio"); opciones+=("  󰕾  Activar sonido")
+else
+    nombres+=("silencio"); opciones+=("  󰝟  Silenciar")
+fi
 nombres+=("avanzado"); opciones+=("  󰒓  Más ajustes…")
 
 i=$(printf '%s\n' "${opciones[@]}" | rofi -dmenu -i -no-custom -format i -p "󰓃  Salida" \
@@ -43,6 +50,8 @@ elegido=${nombres[$i]}
 case "$elegido" in
     avanzado)
         exec pavucontrol ;;
+    silencio)
+        exec ~/.dotfiles/scripts/volume.sh mute ;;
     conectar:*)
         mac=${elegido#conectar:}
         notify-send -t 3000 -h string:x-dunst-stack-tag:audio "󰋋  Conectando..." "Saca los cascos del estuche"
