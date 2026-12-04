@@ -279,7 +279,9 @@ for_window [class="^Google-chrome$|^Code$|^discord$|^Spotify$|(?i)virtualbox"] f
 # ==========================================================
 #   VENTANAS EMERGENTES (clics en polybar)
 # ==========================================================
-# Terminales abiertas con "alacritty --class popup" (red, archivos, btop)
+# Terminales abiertas con "alacritty --class popup" (red, batería...)
 for_window [class="^popup$"]        floating enable, resize set 900 560, move position center
+# btop (clic en la memoria de polybar) necesita más sitio
+for_window [class="^btop$"]         floating enable, resize set 1240 780, move position center
 # Mezclador de sonido (clic derecho en el volumen)
 for_window [class="(?i)pavucontrol"] floating enable, resize set 800 500, move position center

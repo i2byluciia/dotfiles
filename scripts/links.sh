@@ -53,6 +53,7 @@ link "$DOTFILES/zsh/zshrc"                 "$HOME/.zshrc"
 link "$DOTFILES/alacritty"                 "$HOME/.config/alacritty"
 link "$DOTFILES/starship/starship.toml"    "$HOME/.config/starship.toml"
 link "$DOTFILES/ranger"                    "$HOME/.config/ranger"
+link "$DOTFILES/btop"                      "$HOME/.config/btop"
 
 # --------------------------------------------------
 # Escritorio
