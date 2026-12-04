@@ -130,7 +130,7 @@ exec i3lock --nofork -i "$IMG" --color 2b2b2bff \
     --verif-pos "$((RX + RW - 24)):$((RY + 148))" --verif-align 2 \
     --wrong-text "Contraseña incorrecta" --wrong-font "$FUENTE" --wrong-size 13 --wrong-color e08a8aff \
     --wrong-pos "$((RX + RW - 24)):$((RY + 148))" --wrong-align 2 \
-    --modif-font "$FUENTE" --modif-size 12 --modif-color e08a8aff \
+    --modif-size 12 --modif-color e08a8aff \
     --modif-pos "$((RX + RW - 24)):$((RY + 124))" --modif-align 2 \
     --layout-pos "-100:-100" \
     --noinput-text "" \
