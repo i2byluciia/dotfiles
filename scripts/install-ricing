@@ -47,7 +47,7 @@ fi
 # - orchis-theme-git trae la variante morada (el paquete oficial solo la azul)
 # (yay preguntará si quieres reemplazar i3lock / orchis-theme: responde "s")
 echo "🔒 Instalando paquetes de AUR..."
-yay -S --needed betterlockscreen papirus-folders bibata-cursor-theme-bin orchis-theme-git chatterino2-7tv-bin
+yay -S --needed mbpfan betterlockscreen papirus-folders bibata-cursor-theme-bin orchis-theme-git chatterino2-7tv-bin
 
 # --------------------------------------------------
 # 3. Sistema: batería, touchpad, teclado, inicio de sesión

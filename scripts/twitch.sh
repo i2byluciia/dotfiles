@@ -4,7 +4,7 @@
 #                          directo o uno de sus vídeos anteriores
 #   twitch.sh <canal>    → menú de ese canal
 #   twitch.sh <enlace>   → abre ese directo o vídeo (twitch.tv/videos/...)
-# Calidad: 720p60 si existe (va fluido en este portátil); si no, la mejor.
+# Calidad: 720p a 30 fps si existe (calienta menos el portátil); si no, 720p60 o la mejor.
 
 HIST="${XDG_DATA_HOME:-$HOME/.local/share}/twitch-canales"
 touch "$HIST"
@@ -16,7 +16,7 @@ aviso() { notify-send -t "${3:-4000}" -h string:x-dunst-stack-tag:twitch "󰕃  
 ver_video() {
     aviso "Abriendo vídeo" "Cargando..." 3000
     local info url titulo
-    info=$(yt-dlp -f 'best[height<=720]/best' --print "%(title)s" --print "%(url)s" "$1" 2>/dev/null)
+    info=$(yt-dlp -f 'best[height<=720][fps<=30]/best[height<=720]/best' --print "%(title)s" --print "%(url)s" "$1" 2>/dev/null)
     titulo=$(sed -n 1p <<< "$info")
     url=$(sed -n 2p <<< "$info")
     if [ -z "$url" ]; then
@@ -31,7 +31,7 @@ ver_directo() {
     aviso "Abriendo $1" "Cargando el directo..." 3000
     command -v chatterino >/dev/null && { chatterino --channels "t:$1" >/dev/null 2>&1 & }
     streamlink --player mpv --title "{author} — {title}" \
-        "https://twitch.tv/$1" 720p60,720p,best >/dev/null 2>&1 ||
+        "https://twitch.tv/$1" 720p,720p60,480p,best >/dev/null 2>&1 ||
         aviso "$1 no está en directo" "Mira sus vídeos anteriores con ⌘+T"
 }
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Ajustes del sistema (necesitan sudo). Se puede ejecutar las veces que quieras.
 #  - Pendrive: sin fechas de acceso (noatime), escrituras agrupadas, registros pequeños
+#  - Ventilador: mbpfan con curva suave (MacBook)
 #  - zram: memoria comprimida en RAM como swap
 #  - Bluetooth: modo clásico (BR/EDR) y re-emparejado sin pegas (cascos OPPO)
 set -e
@@ -28,6 +29,15 @@ if pacman -Q zram-generator >/dev/null 2>&1; then
     sudo systemctl restart systemd-zram-setup@zram0.service
 else
     echo "   (falta zram-generator: sudo pacman -S zram-generator)"
+fi
+
+echo "🌀 Ventilador suave (mbpfan)..."
+if pacman -Q mbpfan >/dev/null 2>&1; then
+    sudo install -Dm644 "$D/system/mbpfan.conf" /etc/mbpfan.conf
+    sudo systemctl enable mbpfan.service >/dev/null 2>&1
+    sudo systemctl restart mbpfan.service
+else
+    echo "   (falta mbpfan: yay -S mbpfan)"
 fi
 
 echo "🎧 Bluetooth en modo clásico..."
