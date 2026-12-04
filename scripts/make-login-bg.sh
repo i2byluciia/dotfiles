@@ -4,4 +4,4 @@
 WALL="$HOME/.dotfiles/wallpaper/luna.jpg"
 OUT="${1:-$HOME/.cache/login-bg.png}"
 magick "$WALL" -resize '1920x1200^' -gravity center -extent 1920x1200 \
-    -blur 0x14 -fill '#1A1A1A' -colorize 30% "$OUT"
+    -blur 0x14 -fill '#2B2B2B' -colorize 30% "$OUT"

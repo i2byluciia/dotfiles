@@ -12,28 +12,28 @@ font="JetBrainsMono Nerd Font"
 time_format="%H:%M"
 
 # Colores en RRGGBBAA
-loginbox=1C1C20aa
+loginbox=343434aa
 loginshadow=00000000
-bgcolor=141416ff
+bgcolor=2B2B2Bff
 
 # Anillo: blanco en reposo, morado al escribir, rojo si fallas
 ringcolor=ffffffff
 insidecolor=00000000
 separatorcolor=00000000
-keyhlcolor=cba6f7ff
-bshlcolor=7a7a85ff
-ringvercolor=cba6f7ff
+keyhlcolor=a79ddaff
+bshlcolor=8c8c8cff
+ringvercolor=a79ddaff
 insidevercolor=00000000
-ringwrongcolor=f38ba8ff
+ringwrongcolor=e08a8aff
 insidewrongcolor=00000000
-modifcolor=f38ba8ff
+modifcolor=e08a8aff
 
 # Textos
 timecolor=ffffffff
 greetercolor=ffffffff
 layoutcolor=ffffffff
 verifcolor=ffffffff
-wrongcolor=f38ba8ff
+wrongcolor=e08a8aff
 locktext="Escribe tu contraseña..."
 veriftext="Comprobando..."
 wrongtext="Contraseña incorrecta"

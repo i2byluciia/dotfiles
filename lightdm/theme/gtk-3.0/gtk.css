@@ -6,13 +6,14 @@
 
 @import url("/usr/share/themes/Orchis-Purple-Dark/gtk-3.0/gtk.css");
 
-@define-color fondo         #141416;
-@define-color tarjeta       #1C1C20;
-@define-color tarjeta_alta  #24242A;
-@define-color borde         #3A3A42;
-@define-color apagado       #7A7A85;
-@define-color texto         #E6E6EA;
-@define-color morado        #CBA6F7;
+@define-color fondo         #2B2B2B;
+@define-color tarjeta       #343434;
+@define-color tarjeta_alta  #3D3D3D;
+@define-color borde         #514575;
+@define-color apagado       #8C8C8C;
+@define-color texto         #F5F1E8;
+@define-color morado        #A79DDA;
+@define-color violeta       #7166A6;
 
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
@@ -123,9 +124,9 @@
 
 /* Botón Entrar: morado */
 #login_button {
-    background-color: @morado;
+    background-color: @violeta;
     background-image: none;
-    color: @fondo;
+    color: @texto;
     border: none;
     border-radius: 6px;
     padding: 6px 22px;
@@ -133,10 +134,10 @@
     box-shadow: none;
 }
 #login_button label {
-    color: @fondo;
+    color: @texto;
 }
 #login_button:hover {
-    background-color: shade(@morado, 1.12);
+    background-color: shade(@violeta, 1.15);
 }
 #cancel_button {
     border-radius: 6px;
@@ -160,11 +161,11 @@
     box-shadow: 0 12px 40px alpha(black, 0.6);
 }
 #power_ok_button {
-    background-color: @morado;
+    background-color: @violeta;
     background-image: none;
-    color: @fondo;
+    color: @texto;
     border-radius: 6px;
     border: none;
 }
-#power_ok_button label { color: @fondo; }
+#power_ok_button label { color: @texto; }
 #power_cancel_button { border-radius: 10px; }

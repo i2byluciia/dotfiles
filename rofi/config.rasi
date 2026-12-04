@@ -17,13 +17,14 @@ configuration {
 }
 
 * {
-    fondo:        #141416;
-    tarjeta:      #1C1C20;
-    tarjeta-alta: #24242A;
-    borde:        #3A3A42;
-    apagado:      #7A7A85;
-    texto:        #E6E6EA;
-    morado:       #CBA6F7;
+    fondo:        #2B2B2B;
+    tarjeta:      #343434;
+    tarjeta-alta: #3D3D3D;
+    borde:        #514575;
+    apagado:      #8C8C8C;
+    texto:        #F5F1E8;
+    morado:       #A79DDA;
+    velvet:       #514575;
 
     background-color: transparent;
     text-color: @texto;
@@ -93,8 +94,8 @@ element alternate.active {
 }
 
 element selected {
-    background-color: @tarjeta-alta;
-    text-color: @morado;
+    background-color: @velvet;
+    text-color: @texto;
     border: 0 0 0 3px;
     border-color: @morado;
 }

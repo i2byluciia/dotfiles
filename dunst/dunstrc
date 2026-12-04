@@ -11,10 +11,10 @@
     # --- APARIENCIA: tarjeta oscura como el resto del escritorio ---
     transparency = 0
     frame_width = 2
-    frame_color = "#3A3A42"
+    frame_color = "#514575"
     corner_radius = 8
     # Barra de progreso (volumen, brillo, batería...) en morado
-    highlight = "#CBA6F7"
+    highlight = "#A79DDA"
     progress_bar_height = 8
     progress_bar_frame_width = 0
     progress_bar_corner_radius = 4
@@ -32,26 +32,28 @@
 
     # --- TEXTO: título en negrita y morado ---
     markup = full
-    format = "<b><span foreground='#CBA6F7'>%s</span></b>\n%b"
+    format = "<b><span foreground='#A79DDA'>%s</span></b>\n%b"
     sort = yes
+    # Guardar las últimas 50 en el historial (campanita de polybar / ⌘+N)
+    history_length = 50
     idle_threshold = 120
     line_height = 4
     separator_height = 2
     separator_color = frame
 
 [urgency_low]
-    background = "#1C1C20"
-    foreground = "#7A7A85"
+    background = "#343434"
+    foreground = "#8C8C8C"
     timeout = 6
 
 [urgency_normal]
-    background = "#1C1C20"
-    foreground = "#E6E6EA"
+    background = "#343434"
+    foreground = "#F5F1E8"
     timeout = 8
 
 [urgency_critical]
-    background = "#1C1C20"
-    foreground = "#E6E6EA"
-    frame_color = "#F38BA8"
-    highlight = "#F38BA8"
+    background = "#343434"
+    foreground = "#F5F1E8"
+    frame_color = "#E08A8A"
+    highlight = "#E08A8A"
     timeout = 0

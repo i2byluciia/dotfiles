@@ -12,37 +12,37 @@ size = 12.0
 [colors]
 # Paleta oscura con toques morados (igual que i3, polybar, rofi...)
 [colors.primary]
-background = "#141416"
-foreground = "#E6E6EA"
+background = "#2B2B2B"
+foreground = "#F5F1E8"
 
 [colors.cursor]
-text = "#141416"
-cursor = "#CBA6F7"       # Morado
+text = "#2B2B2B"
+cursor = "#A79DDA"       # Morado
 
 [colors.selection]
-text = "#141416"
-background = "#CBA6F7"
+text = "#2B2B2B"
+background = "#A79DDA"
 
 # Colores de la terminal (git, ls, errores...) en tonos pastel
 [colors.normal]
-black   = "#24242A"
-red     = "#F38BA8"
+black   = "#3D3D3D"
+red     = "#E08A8A"
 green   = "#A6E3A1"
 yellow  = "#F9E2AF"
 blue    = "#89B4FA"
-magenta = "#CBA6F7"      # Morado
+magenta = "#A79DDA"      # Morado
 cyan    = "#94E2D5"
-white   = "#BAC2DE"
+white   = "#D6D6D6"
 
 [colors.bright]
-black   = "#585B70"
-red     = "#F38BA8"
+black   = "#5A5A5A"
+red     = "#E08A8A"
 green   = "#A6E3A1"
 yellow  = "#F9E2AF"
 blue    = "#89B4FA"
-magenta = "#DDC3FB"
+magenta = "#C4BCEA"
 cyan    = "#94E2D5"
-white   = "#E6E6EA"
+white   = "#F5F1E8"
 
 [terminal.shell]
 program = "/bin/zsh"

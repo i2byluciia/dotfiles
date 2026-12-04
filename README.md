@@ -59,6 +59,7 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 | ⌘ + 1…0 | Cambiar de escritorio |
 | ⌘ + Shift + Q | Cerrar ventana |
 | ⌘ + V | Historial del portapapeles |
+| ⌘ + N · ⌘ + Shift + N | Ver notificación anterior · cerrar todas |
 | ⌘ + Esc | Bloquear pantalla |
 | ⌘ + Shift + S | Captura de pantalla |
 | F1/F2 · F5/F6 · F10–F12 | Brillo · luz del teclado · volumen |

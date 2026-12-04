@@ -10,19 +10,19 @@ $directory$git_branch$git_status$python$nodejs$cmd_duration
 $character"""
 
 [directory]
-style = "bold #E6E6EA"
+style = "bold #F5F1E8"
 truncation_length = 3
 truncation_symbol = "…/"
 read_only = " 󰌾"
-read_only_style = "#F38BA8"
+read_only_style = "#E08A8A"
 
 [git_branch]
 symbol = " "
-style = "bold #CBA6F7"
+style = "bold #A79DDA"
 format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "#CBA6F7"
+style = "#A79DDA"
 format = "([$all_status$ahead_behind]($style) )"
 modified = "✚$count"
 untracked = "?$count"
@@ -33,19 +33,19 @@ behind = "⇣$count"
 
 [python]
 symbol = " "
-style = "#7A7A85"
+style = "#8C8C8C"
 format = "[$symbol$version]($style) "
 
 [nodejs]
 symbol = " "
-style = "#7A7A85"
+style = "#8C8C8C"
 format = "[$symbol$version]($style) "
 
 [cmd_duration]
 min_time = 2000
-style = "#7A7A85"
+style = "#8C8C8C"
 format = "[took $duration]($style)"
 
 [character]
-success_symbol = "[❯](bold #CBA6F7)"
-error_symbol = "[❯](bold #F38BA8)"
+success_symbol = "[❯](bold #A79DDA)"
+error_symbol = "[❯](bold #E08A8A)"

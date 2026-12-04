@@ -95,6 +95,10 @@ bindsym $mod+h split h
 # split in vertical orientation (⌘+V es el historial del portapapeles)
 bindsym $mod+Shift+v split v
 
+# Notificaciones: ⌘+N recupera la anterior, ⌘+Shift+N cierra todas
+bindsym $mod+n exec --no-startup-id ~/.dotfiles/scripts/notifications.sh anterior
+bindsym $mod+Shift+n exec --no-startup-id ~/.dotfiles/scripts/notifications.sh cerrar
+
 # Historial del portapapeles
 bindsym $mod+v exec --no-startup-id ~/.dotfiles/scripts/clipboard.sh
 
@@ -238,20 +242,21 @@ gaps top 50
 default_border pixel 2
 default_floating_border pixel 2
 
-# --- PALETA OSCURA ---
+# --- PALETA (paper · charcoal · soft-grey · velvet · royal-violet · lavender) ---
 # (la misma en polybar, rofi, dunst, alacritty, GTK, bloqueo, login y prompt)
-set $fondo        #141416
-set $tarjeta      #1C1C20
-set $tarjeta_alta #24242A
-set $borde        #3A3A42
-set $apagado      #7A7A85
-set $texto        #E6E6EA
-set $morado       #CBA6F7
-set $alerta       #F38BA8
+set $fondo        #2B2B2B
+set $tarjeta      #343434
+set $tarjeta_alta #3D3D3D
+set $borde        #514575
+set $apagado      #8C8C8C
+set $texto        #F5F1E8
+set $morado       #A79DDA
+set $violeta      #7166A6
+set $alerta       #E08A8A
 
 # --- COLORES DE VENTANAS ---
 # Formato:              Borde     Fondo     Texto     Indicador  Borde_Hijo
-client.focused          $morado   $morado   $fondo    $morado    $morado
+client.focused          $violeta  $violeta  $texto    $morado    $violeta
 client.focused_inactive $borde    $tarjeta  $apagado  $borde     $borde
 client.unfocused        $borde    $tarjeta  $apagado  $borde     $borde
 client.urgent           $alerta   $alerta   $fondo    $alerta    $alerta

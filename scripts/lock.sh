@@ -17,11 +17,11 @@ FONT="/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Bold.ttf"
 RES=$(xrandr | awk '/\*/ {print $1; exit}')
 if [ ! -f "$IMG" ] || [ "$WALL" -nt "$IMG" ] || [ "$(magick identify -format '%wx%h' "$IMG" 2>/dev/null)" != "$RES" ]; then
     magick "$WALL" -resize "${RES}^" -gravity center -extent "$RES" \
-        -blur 0x12 -fill '#1A1A1A' -colorize 60% \
+        -blur 0x12 -fill '#2B2B2B' -colorize 60% \
         -font "$FONT" -fill white -gravity center \
         -pointsize 34 -annotate +0-190 '󰌾  Pantalla bloqueada' \
-        -pointsize 18 -fill '#CBA6F7' -annotate +0-140 'Escribe tu contraseña y pulsa Enter' \
+        -pointsize 18 -fill '#A79DDA' -annotate +0-140 'Escribe tu contraseña y pulsa Enter' \
         "$IMG"
 fi
 
-exec i3lock --nofork -c 1A1A1A -i "$IMG"
+exec i3lock --nofork -c 2B2B2B -i "$IMG"
