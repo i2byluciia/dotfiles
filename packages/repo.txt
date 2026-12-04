@@ -1,5 +1,7 @@
 alacritty
+arandr
 arp-scan
+autorandr
 base
 base-devel
 bat
