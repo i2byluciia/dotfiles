@@ -292,7 +292,7 @@ assign [class="^Q Light Controller Plus$"] $ws8
 # Spotify pone su nombre tarde, por eso se mueve con for_window
 for_window [class="^Spotify$"]    move to workspace $ws5
 
-for_window [class="^Google-chrome$|^Code$|^discord$|^[vV]esktop$|^Spotify$|(?i)virtualbox"] focus
+for_window [class="^Google-chrome$|^Code$|^discord$|^[vV]esktop$|^[vV]esktop$|^Spotify$|(?i)virtualbox"] focus
 
 # ==========================================================
 #   VENTANAS EMERGENTES (clics en polybar)
