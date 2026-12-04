@@ -286,13 +286,13 @@ client.background       $fondo
 assign [class="^Google-chrome$" instance="^google-chrome$"]  $ws2
 assign [class="^Google-chrome$" instance="crunchyroll"]      $ws7
 assign [class="^Code$"]           $ws3
-assign [class="^discord$"]        $ws4
+assign [class="^(discord|vesktop|Vesktop)$"] $ws4
 assign [class="(?i)virtualbox"]   $ws6
 assign [class="^Q Light Controller Plus$"] $ws8
 # Spotify pone su nombre tarde, por eso se mueve con for_window
 for_window [class="^Spotify$"]    move to workspace $ws5
 
-for_window [class="^Google-chrome$|^Code$|^discord$|^Spotify$|(?i)virtualbox"] focus
+for_window [class="^Google-chrome$|^Code$|^discord$|^[vV]esktop$|^Spotify$|(?i)virtualbox"] focus
 
 # ==========================================================
 #   VENTANAS EMERGENTES (clics en polybar)
