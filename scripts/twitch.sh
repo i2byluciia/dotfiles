@@ -1,32 +1,68 @@
 #!/bin/bash
-# Twitch ligero (⌘+T): el directo en mpv (vídeo por la gráfica) + chat en Chatterino
-#   twitch.sh          → pregunta el canal (recuerda los últimos)
-#   twitch.sh <canal>  → abre ese canal directamente
+# Twitch ligero (⌘+T): vídeo en mpv (por la gráfica) + chat en Chatterino
+#   twitch.sh            → pregunta el canal (recuerda los últimos) y luego:
+#                          directo o uno de sus vídeos anteriores
+#   twitch.sh <canal>    → menú de ese canal
+#   twitch.sh <enlace>   → abre ese directo o vídeo (twitch.tv/videos/...)
 # Calidad: 720p60 si existe (va fluido en este portátil); si no, la mejor.
 
 HIST="${XDG_DATA_HOME:-$HOME/.local/share}/twitch-canales"
 touch "$HIST"
+aviso() { notify-send -t "${3:-4000}" -h string:x-dunst-stack-tag:twitch "󰕃  $1" "$2"; }
 
-canal="$1"
-if [ -z "$canal" ]; then
-    canal=$(rofi -dmenu -i -p "󰕃  Canal" -mesg "Escribe un canal o elige uno reciente" \
+# Vídeo anterior: mpv con yt-dlp, se puede avanzar y retroceder (← →)
+ver_video() {
+    aviso "Abriendo vídeo" "Cargando..." 3000
+    mpv --force-window=immediate --ytdl-format='best[height<=720]/best' "$1" >/dev/null 2>&1 ||
+        aviso "No se pudo abrir el vídeo" "Puede que sea solo para suscriptores o se haya borrado"
+}
+
+# Directo: streamlink → mpv, y el chat en Chatterino
+ver_directo() {
+    aviso "Abriendo $1" "Cargando el directo..." 3000
+    command -v chatterino >/dev/null && { chatterino --channels "t:$1" >/dev/null 2>&1 & }
+    streamlink --player mpv --title "{author} — {title}" \
+        "https://twitch.tv/$1" 720p60,720p,best >/dev/null 2>&1 ||
+        aviso "$1 no está en directo" "Mira sus vídeos anteriores con ⌘+T"
+}
+
+entrada="$1"
+if [ -z "$entrada" ]; then
+    entrada=$(rofi -dmenu -i -p "󰕃  Canal" -mesg "Escribe un canal, pega un enlace o elige uno reciente" \
         -theme-str 'listview { lines: 6; }' < "$HIST")
 fi
-canal=$(printf '%s' "$canal" | sed 's#.*twitch.tv/##; s#[/?].*##' | tr -d ' ' | tr 'A-Z' 'a-z')
-[ -z "$canal" ] && exit 0
+entrada=$(printf '%s' "$entrada" | tr -d ' ')
+[ -z "$entrada" ] && exit 0
 
-# Guardar en el historial (el último arriba, máximo 20)
-{ echo "$canal"; grep -vx "$canal" "$HIST"; } | head -20 > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
-
-notify-send -t 3000 -h string:x-dunst-stack-tag:twitch "󰕃  Abriendo $canal" "Cargando el directo..."
-
-# Chat
-if command -v chatterino >/dev/null; then
-    chatterino --channels "t:$canal" >/dev/null 2>&1 &
+# Enlace a un vídeo concreto
+if [[ "$entrada" =~ /videos/([0-9]+) ]]; then
+    ver_video "https://www.twitch.tv/videos/${BASH_REMATCH[1]}"
+    exit
 fi
 
-# Directo
-if ! streamlink --player mpv --title "{author} — {title}" \
-        "https://twitch.tv/$canal" 720p60,720p,best >/dev/null 2>&1; then
-    notify-send -h string:x-dunst-stack-tag:twitch "󰕃  $canal no está en directo" "O el nombre del canal no existe"
+canal=$(printf '%s' "$entrada" | sed 's#.*twitch.tv/##; s#[/?].*##' | tr 'A-Z' 'a-z')
+{ echo "$canal"; grep -vx "$canal" "$HIST"; } | head -20 > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
+
+# Menú: directo + últimos vídeos del canal
+aviso "$canal" "Buscando sus vídeos..." 2500
+mapfile -t videos < <(yt-dlp --flat-playlist --playlist-end 15 --print "%(id)s|%(title)s" \
+    "https://www.twitch.tv/$canal/videos?filter=all&sort=time" 2>/dev/null)
+
+opciones="󰐊  En directo"
+for v in "${videos[@]}"; do
+    titulo="${v#*|}"
+    [ "${#titulo}" -gt 60 ] && titulo="${titulo:0:59}…"
+    opciones+=$'\n'"󰕧  $titulo"
+done
+
+i=$(printf '%s\n' "$opciones" | rofi -dmenu -i -no-custom -format i -p "󰕃  $canal" \
+    -mesg "Directo o vídeos anteriores (${#videos[@]})" -theme-str 'window { width: 640px; } listview { lines: 10; }')
+[ -z "$i" ] && exit 0
+
+if [ "$i" = "0" ]; then
+    ver_directo "$canal"
+else
+    id="${videos[$((i-1))]%%|*}"
+    id="${id#v}"
+    ver_video "https://www.twitch.tv/videos/$id"
 fi

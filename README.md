@@ -62,7 +62,7 @@ Las carpetas de `~/.config` son enlaces a `~/.dotfiles`: editar una es editar la
 | ⌘ + V | Historial del portapapeles |
 | ⌘ + N · ⌘ + Shift + N | Ver notificación anterior · cerrar todas |
 | ⌘ + M | Tarjeta de la música (carátula y controles) |
-| ⌘ + T | Ver un canal de Twitch en mpv + chat en Chatterino |
+| ⌘ + T | Twitch en mpv: directo (con chat en Chatterino) o vídeos anteriores |
 | F7 · F8 · F9 | Anterior · pausa · siguiente |
 | ⌘ + Esc | Bloquear pantalla |
 | ⌘ + Shift + S | Captura de pantalla |

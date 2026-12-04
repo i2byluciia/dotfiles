@@ -38,6 +38,7 @@ linux-firmware
 linux-headers
 maim
 mkcert
+mpv
 nano
 network-manager-applet
 networkmanager
@@ -53,6 +54,7 @@ pipewire
 pipewire-alsa
 pipewire-jack
 pipewire-pulse
+playerctl
 polybar
 prismlauncher
 ranger
@@ -61,6 +63,7 @@ rofi
 rpmextract
 sqlmap
 starship
+streamlink
 sudo
 tcpdump
 thunar
