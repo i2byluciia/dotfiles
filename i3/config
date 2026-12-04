@@ -48,8 +48,8 @@ bindsym XF86AudioPlay  exec --no-startup-id ~/.dotfiles/scripts/musica.sh play
 bindsym XF86AudioPause exec --no-startup-id ~/.dotfiles/scripts/musica.sh play
 bindsym XF86AudioNext  exec --no-startup-id ~/.dotfiles/scripts/musica.sh siguiente
 bindsym XF86AudioPrev  exec --no-startup-id ~/.dotfiles/scripts/musica.sh anterior
-# ⌘+M: tarjeta de la música · ⌘+T: ver un canal de Twitch (ligero)
-bindsym $mod+m exec --no-startup-id ~/.dotfiles/scripts/musica.sh tarjeta
+# ⌘+M: tarjeta de la música (la vertical de abajo a la izquierda) · ⌘+T: ver un canal de Twitch (ligero)
+bindsym $mod+m exec --no-startup-id ~/.dotfiles/scripts/musica-toast.py mostrar
 # Segunda pantalla: ⌘+P menú · ⌘+Ctrl+Shift+←/→ mover el escritorio a la otra pantalla
 bindsym $mod+p exec --no-startup-id ~/.dotfiles/scripts/pantallas.sh
 bindsym $mod+Ctrl+Shift+Left  move workspace to output left
