@@ -22,9 +22,9 @@ barra() {
             if [ -z "$titulo" ]; then
                 echo "%{F#8C8C8C}󰝛  Nada sonando%{F-}"
             elif [ "$estado" = "Playing" ]; then
-                echo "%{F#A79DDA}󰎆%{F-}  $(recortar "$titulo" 22) %{F#8C8C8C}· $(recortar "$artista" 12)%{F-}"
+                echo "%{F#A79DDA}󰎆%{F-}  $(recortar "$titulo" 17) %{F#8C8C8C}· $(recortar "$artista" 9)%{F-}"
             else
-                echo "%{F#8C8C8C}󰏤%{F-}  %{F#8C8C8C}$(recortar "$titulo" 22) · $(recortar "$artista" 12)%{F-}"
+                echo "%{F#8C8C8C}󰏤%{F-}  %{F#8C8C8C}$(recortar "$titulo" 17) · $(recortar "$artista" 9)%{F-}"
             fi
         done
         echo "%{F#8C8C8C}󰝛  Nada sonando%{F-}"
@@ -62,7 +62,7 @@ tarjeta() {
         [ "$estado" = "Playing" ] && pp="󰏤" || pp="󰐊"
         msg="<span size='large' weight='bold'>$(esc "$(recortar "$titulo" 30)")</span>
 <span foreground='#A79DDA'>$(esc "$(recortar "$artista" 34)")</span>
-<span foreground='#8C8C8C' size='small'>$(esc "$(recortar "$album" 38)")</span>
+<span foreground='#8C8C8C' size='small'>$(esc "$(recortar "$album" 30)")</span>
 
 <span foreground='#8C8C8C' size='small'>$pos / $dur</span>"
 
@@ -78,9 +78,10 @@ tarjeta() {
             mainbox  { orientation: horizontal; padding: 14px; spacing: 16px; children: [ portada, derecha ]; }
             portada  { expand: false; width: 130px; border-radius: 6px; $fondo }
             derecha  { orientation: vertical; spacing: 10px; children: [ message, listview ]; }
-            message  { background-color: transparent; padding: 0; }
-            listview { columns: 3; lines: 1; spacing: 8px; fixed-height: false; }
-            element  { padding: 6px 0; children: [ element-text ]; }
+            message  { background-color: transparent; padding: 0; expand: false; }
+            listview { columns: 3; lines: 1; spacing: 8px; fixed-height: true; expand: false; }
+            element  { padding: 4px 0; border-radius: 6px; children: [ element-text ]; }
+            element normal.normal { background-color: @tarjeta-alta; }
             element-text { horizontal-align: 0.5; font: \"JetBrainsMono Nerd Font 16\"; }
             ")
         case "$elegido" in
