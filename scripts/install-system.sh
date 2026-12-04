@@ -1,6 +1,7 @@
 #!/bin/bash
 # Ajustes del sistema (necesitan sudo). Se puede ejecutar las veces que quieras.
 #  - Pendrive: sin fechas de acceso (noatime), escrituras agrupadas, registros pequeños
+#  - zram: memoria comprimida en RAM como swap
 #  - Bluetooth: modo clásico (BR/EDR) y re-emparejado sin pegas (cascos OPPO)
 set -e
 D="$HOME/.dotfiles"
@@ -17,6 +18,17 @@ sudo systemctl restart systemd-journald
 sudo journalctl --vacuum-size=50M >/dev/null
 sudo install -Dm644 "$D/system/sysctl-usb.conf" /etc/sysctl.d/99-usb.conf
 sudo sysctl -q --system
+
+echo "🧠 Memoria comprimida (zram)..."
+if pacman -Q zram-generator >/dev/null 2>&1; then
+    sudo install -Dm644 "$D/system/zram-generator.conf" /etc/systemd/zram-generator.conf
+    sudo install -Dm644 "$D/system/sysctl-zram.conf" /etc/sysctl.d/99-zram.conf
+    sudo sysctl -q --system
+    sudo systemctl daemon-reload
+    sudo systemctl restart systemd-zram-setup@zram0.service
+else
+    echo "   (falta zram-generator: sudo pacman -S zram-generator)"
+fi
 
 echo "🎧 Bluetooth en modo clásico..."
 f=/etc/bluetooth/main.conf
