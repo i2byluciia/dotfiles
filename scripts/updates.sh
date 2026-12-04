@@ -5,7 +5,7 @@
 #   updates.sh lanzar   → abre una terminal con "dotfiles update"
 
 if [ "$1" = "lanzar" ]; then
-    exec alacritty --class popup -e zsh -c 'dotfiles update; echo; read -k1 "?Pulsa una tecla para cerrar..."'
+    exec alacritty --class popup -e zsh -c '~/.dotfiles/scripts/dotfiles update; echo; read -k1 "?Pulsa una tecla para cerrar..."'
 fi
 
 repo=$(checkupdates 2>/dev/null | wc -l)
