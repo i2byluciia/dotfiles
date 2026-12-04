@@ -47,6 +47,11 @@ command -v udiskie >/dev/null && run udiskie --automount --notify --no-tray
 command -v clipmenud >/dev/null && { pgrep -f "bin/clipmenud" >/dev/null || "$HOME/.dotfiles/scripts/clipboard.sh" daemon & }
 
 # --------------------------------------------------
+# Música: tarjeta que entra desde la izquierda al cambiar de canción
+# --------------------------------------------------
+"$HOME/.dotfiles/scripts/musica-toast.py" >/dev/null 2>&1 &
+
+# --------------------------------------------------
 # Avisos de batería baja (15%) y crítica (5%)
 # --------------------------------------------------
 pgrep -f battery-alert.sh >/dev/null || "$HOME/.dotfiles/scripts/battery-alert.sh" &
