@@ -17,6 +17,8 @@ recortar() {  # recortar "texto" largo
 barra() {
     # Escucha cambios de canción/estado; si no hay reproductor, reintenta
     while true; do
+        # playerctl no dice nada si no hay reproductor: avisar antes de escuchar
+        $P status >/dev/null 2>&1 || echo "%{F#8C8C8C}󰝛  Nada sonando%{F-}"
         $P --follow metadata --format '{{status}}|{{artist}}|{{title}}' 2>/dev/null |
         while IFS='|' read -r estado artista titulo; do
             if [ -z "$titulo" ]; then

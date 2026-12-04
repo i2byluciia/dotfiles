@@ -26,7 +26,7 @@ sudo pacman -Syu --needed \
     xss-lock dex brightnessctl flameshot maim xclip pacman-contrib zram-generator clipmenu \
     network-manager-applet blueman libpulse pavucontrol \
     xorg-xset xorg-setxkbmap xorg-xinput xf86-input-libinput \
-    libva-intel-driver libva-utils playerctl streamlink mpv yt-dlp qt6ct ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
+    libva-intel-driver libva-utils playerctl streamlink mpv yt-dlp qt6ct autorandr arandr ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji \
     papirus-icon-theme \
     tlp udisks2 udiskie \
     lightdm lightdm-gtk-greeter imagemagick

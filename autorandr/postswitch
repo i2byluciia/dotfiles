@@ -1,0 +1,3 @@
+#!/bin/bash
+# autorandr lo ejecuta tras cambiar de pantallas (al enchufar o desenchufar)
+exec "$HOME/.dotfiles/scripts/pantallas.sh" aplicar
