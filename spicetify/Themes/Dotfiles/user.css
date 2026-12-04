@@ -1,0 +1,16 @@
+/* Spotify — retoques para ir a juego con el escritorio */
+:root {
+    --border-radius-1: 6px;
+}
+/* Barra de progreso y volumen en lavanda */
+.x-progressBar-fillColor,
+.progress-bar__fg,
+.playback-bar .progress-bar__fg {
+    background-color: var(--spice-button) !important;
+}
+/* Botón de play principal: royal-violet con icono claro */
+.main-playButton-PlayButton,
+.encore-bright-accent-set {
+    --background-base: #7166A6 !important;
+    --background-highlight: #A79DDA !important;
+}
