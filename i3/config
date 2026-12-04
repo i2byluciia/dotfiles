@@ -278,7 +278,9 @@ client.background       $fondo
 #   CADA APP EN SU ESCRITORIO
 # ==========================================================
 # Al abrirla, la app va a su escritorio y te lleva con ella
-assign [class="^Google-chrome$"]  $ws2
+# Chrome normal al 2; las "apps" de Chrome (Crunchyroll) van aparte
+assign [class="^Google-chrome$" instance="^google-chrome$"]  $ws2
+assign [class="^Google-chrome$" instance="crunchyroll"]      $ws7
 assign [class="^Code$"]           $ws3
 assign [class="^discord$"]        $ws4
 assign [class="(?i)virtualbox"]   $ws6

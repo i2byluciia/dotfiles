@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Crunchyroll
+GenericName=Anime
+Comment=Crunchyroll en su propia ventana (Chrome en modo app)
+Exec=google-chrome-stable --app=https://www.crunchyroll.com/es
+Icon=crunchyroll
+Categories=AudioVideo;Video;
+StartupWMClass=www.crunchyroll.com__es
