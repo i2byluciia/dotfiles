@@ -110,6 +110,10 @@ source $ZSH/oh-my-zsh.sh
 # Comando "dotfiles" (install / sync / update / status / reload)
 export PATH="$HOME/.dotfiles/scripts:$PATH"
 
+# "rice": continuar la conversación con Claude sobre el escritorio
+# (Claude guarda las conversaciones por carpeta, y esta vive en ~/.config)
+alias rice='cd ~/.config && claude --continue'
+
 # Prompt: Starship (config en ~/.config/starship.toml)
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
